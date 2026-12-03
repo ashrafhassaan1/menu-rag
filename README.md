@@ -1,5 +1,7 @@
 # menu-rag
 
+**Live demo:** https://huggingface.co/spaces/ashrafhassan/menu-rag
+
 Constraint-aware recipe retrieval and grounded 3-course menu generation over ~160k real recipes.
 Rebuilt from a university NLP assignment (RAG + LLM-as-judge) into a tested, deployable service.
 
