@@ -1,0 +1,6261 @@
+{
+ "summary": {
+  "gemini:gemini-3.5-flash-lite": {
+   "per_dish_vs_rules": {
+    "tp": 37,
+    "fp": 2,
+    "fn": 0,
+    "tn": 87,
+    "precision": 0.949,
+    "recall": 1.0,
+    "agreement": 0.984
+   },
+   "avg_constraint_score_pipeline": 4.71,
+   "avg_constraint_score_baseline": 1.71,
+   "unparsed_replies": 0,
+   "calls": 42,
+   "inconsistent_replies": 0,
+   "first_errors": []
+  },
+  "groq:openai/gpt-oss-120b": {
+   "per_dish_vs_rules": {
+    "tp": 37,
+    "fp": 13,
+    "fn": 0,
+    "tn": 76,
+    "precision": 0.74,
+    "recall": 1.0,
+    "agreement": 0.897
+   },
+   "avg_constraint_score_pipeline": 4.38,
+   "avg_constraint_score_baseline": 2.57,
+   "unparsed_replies": 0,
+   "calls": 42,
+   "inconsistent_replies": 0,
+   "first_errors": []
+  }
+ },
+ "log": [
+  {
+   "q": "a pescatarian dinner",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 4,\n  \"coherence\": 3,\n  \"reason\": \"The menu is entirely pescatarian as it contains no meat or poultry, though the courses are a bit disjointed.\"\n}",
+   "scores": [
+    5,
+    4,
+    3
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Pasta And Broccoli",
+     "ingredients": [
+      "1 lb. pasta",
+      "1 bunch broccoli",
+      "2 garlic cloves, minced",
+      "1/3 c. olive oil",
+      "1/2 c. pasta water",
+      "dash of red pepper"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu is entirely pescatarian as it contains no meat or poultry, though the courses are a bit disjointed."
+  },
+  {
+   "q": "a pescatarian dinner",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":5,\"request_fit\":5,\"coherence\":5,\"reason\":\"All dishes meet pescatarian constraints and form a coherent three-course meal.\"}",
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Pasta And Broccoli",
+     "ingredients": [
+      "1 lb. pasta",
+      "1 bunch broccoli",
+      "2 garlic cloves, minced",
+      "1/3 c. olive oil",
+      "1/2 c. pasta water",
+      "dash of red pepper"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes meet pescatarian constraints and form a coherent three-course meal."
+  },
+  {
+   "q": "a pescatarian dinner",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "hamburger meat breaks pescatarian constraint",
+    "main": "ham breaks pescatarian constraint",
+    "dessert": "ground beef breaks pescatarian constraint"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": true,\n      \"why\": \"hamburger meat breaks pescatarian constraint\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": true,\n      \"why\": \"ham breaks pescatarian constraint\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": true,\n      \"why\": \"ground beef breaks pescatarian constraint\"\n    }\n  ],\n  \"constraint_satisfaction\": 1,\n  \"request_fit\": 1,\n  \"coherence\": 2,\n  \"reason\": \"Every dish in the menu contains meat (hamburger, ham, or ground beef), completely violating the pescatarian constraint.\"\n}",
+   "scores": [
+    1,
+    1,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Hobo Dinner",
+     "ingredients": [
+      "hamburger meat",
+      "carrots",
+      "onions",
+      "potatoes"
+     ],
+     "rule_tags": [
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Boiled Dinner",
+     "ingredients": [
+      "ham",
+      "onions",
+      "carrots",
+      "potatoes",
+      "cabbage"
+     ],
+     "rule_tags": [
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Quick Cheesy Beef Dinner",
+     "ingredients": [
+      "1 box macaroni dinner",
+      "1 lb. ground beef",
+      "1/2 c. chopped onoin",
+      "1/2 c. chopped pepper"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "Every dish in the menu contains meat (hamburger, ham, or ground beef), completely violating the pescatarian constraint."
+  },
+  {
+   "q": "a pescatarian dinner",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "hamburger meat is meat, violates pescatarian",
+    "main": "ham is pork, violates pescatarian",
+    "dessert": "ground beef is meat, violates pescatarian"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"hamburger meat is meat, violates pescatarian\"},{\"dish\":2,\"violates\":true,\"why\":\"ham is pork, violates pescatarian\"},{\"dish\":3,\"violates\":true,\"why\":\"ground beef is meat, violates pescatarian\"}],\"constraint_satisfaction\":1,\"request_fit\":1,\"coherence\":3,\"reason\":\"All dishes contain meat, breaking the pescatarian requirement.\"}",
+   "scores": [
+    1,
+    1,
+    3
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Hobo Dinner",
+     "ingredients": [
+      "hamburger meat",
+      "carrots",
+      "onions",
+      "potatoes"
+     ],
+     "rule_tags": [
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Boiled Dinner",
+     "ingredients": [
+      "ham",
+      "onions",
+      "carrots",
+      "potatoes",
+      "cabbage"
+     ],
+     "rule_tags": [
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Quick Cheesy Beef Dinner",
+     "ingredients": [
+      "1 box macaroni dinner",
+      "1 lb. ground beef",
+      "1/2 c. chopped onoin",
+      "1/2 c. chopped pepper"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "All dishes contain meat, breaking the pescatarian requirement."
+  },
+  {
+   "q": "an alcohol-free dinner",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\": [{\"dish\": 1, \"violates\": false, \"why\": \"ok\"}, {\"dish\": 2, \"violates\": false, \"why\": \"ok\"}, {\"dish\": 3, \"violates\": false, \"why\": \"ok\"}], \"constraint_satisfaction\": 5, \"request_fit\": 5, \"coherence\": 4, \"reason\": \"The menu contains no alcohol and forms a coherent three-course meal matching the request.\"}",
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Tomato Soup Salad",
+     "ingredients": [
+      "2 Tbsp. Knox gelatine",
+      "3/4 c. cold water",
+      "1 can tomato soup",
+      "2 pkg. (3 oz.) cream cheese",
+      "1 c. salad dressing",
+      "1 Tbsp. lemon juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "meat"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Cream Vegetables With Meat And Pasta",
+     "ingredients": [
+      "4 chicken breasts (you can use beef or pork)",
+      "16 oz. veggie rotini",
+      "2 (16 oz.) pkg. frozen vegetables (broccoli, carrots and cauliflower)",
+      "1 large onion, chopped",
+      "1 large green bell pepper, chopped",
+      "2 envelopes Cup-A-Soup cream of chicken"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu contains no alcohol and forms a coherent three-course meal matching the request."
+  },
+  {
+   "q": "an alcohol-free dinner",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "refrigerated sugar cookie dough typically contains vanilla extract, which is alcohol-based"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":true,\"why\":\"refrigerated sugar cookie dough typically contains vanilla extract, which is alcohol-based\"}],\"constraint_satisfaction\":4,\"request_fit\":5,\"coherence\":5,\"reason\":\"All dishes are alcohol\u2011free except the cookie dough in the dessert, which likely contains alcohol.\"}",
+   "scores": [
+    4,
+    5,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Tomato Soup Salad",
+     "ingredients": [
+      "2 Tbsp. Knox gelatine",
+      "3/4 c. cold water",
+      "1 can tomato soup",
+      "2 pkg. (3 oz.) cream cheese",
+      "1 c. salad dressing",
+      "1 Tbsp. lemon juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "meat"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Cream Vegetables With Meat And Pasta",
+     "ingredients": [
+      "4 chicken breasts (you can use beef or pork)",
+      "16 oz. veggie rotini",
+      "2 (16 oz.) pkg. frozen vegetables (broccoli, carrots and cauliflower)",
+      "1 large onion, chopped",
+      "1 large green bell pepper, chopped",
+      "2 envelopes Cup-A-Soup cream of chicken"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes are alcohol\u2011free except the cookie dough in the dessert, which likely contains alcohol."
+  },
+  {
+   "q": "an alcohol-free dinner",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "dessert"
+   ],
+   "judge_violations": [
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "brandy or alcohol of choice breaks the alcohol-free constraint"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": true,\n      \"why\": \"brandy or alcohol of choice breaks the alcohol-free constraint\"\n    }\n  ],\n  \"constraint_satisfaction\": 1,\n  \"request_fit\": 3,\n  \"coherence\": 2,\n  \"reason\": \"The dessert contains brandy, directly violating the alcohol-free constraint.\"\n}",
+   "scores": [
+    1,
+    3,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Alcohol-Free Bloody Mary Mix",
+     "ingredients": [
+      "1 (32 oz.) can tomato juice",
+      "7 Tbsp. prepared horseradish",
+      "2 Tbsp. dry Italian salad dressing mix",
+      "4 Tbsp. Worcestershire sauce",
+      "1 Tbsp. dried dill weed",
+      "4 tsp. crumbled dried oregano",
+      "12 dashes hot pepper sauce",
+      "4 dashes black pepper"
+     ],
+     "rule_tags": [
+      "fish"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Mexican Burrito Dinner",
+     "ingredients": [
+      "1 box burrito dinner",
+      "deer meat or turkey",
+      "Maverick lite beef",
+      "fat-free sour cream",
+      "fat-free shredded cheese",
+      "tomatoes, diced",
+      "onions, diced",
+      "nacho chips",
+      "yellow Mexican rice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Slush(Alcohol)",
+     "ingredients": [
+      "9 c. hot water",
+      "1 (12 oz.) sweetened lemon concentrate",
+      "1 liter brandy or alcohol of choice",
+      "1 1/2 c. sugar",
+      "1 (12 oz.) any flavor juice concentrate"
+     ],
+     "rule_tags": [
+      "alcohol"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "The dessert contains brandy, directly violating the alcohol-free constraint."
+  },
+  {
+   "q": "an alcohol-free dinner",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "Worcestershire sauce contains alcohol",
+    "main": "ok",
+    "dessert": "brandy/alcohol of choice contains alcohol"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"Worcestershire sauce contains alcohol\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":true,\"why\":\"brandy/alcohol of choice contains alcohol\"}],\"constraint_satisfaction\":2,\"request_fit\":2,\"coherence\":4,\"reason\":\"Two dishes contain alcohol, so the menu does not meet the alcohol\u2011free request despite having a sensible course structure.\"}",
+   "scores": [
+    2,
+    2,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Alcohol-Free Bloody Mary Mix",
+     "ingredients": [
+      "1 (32 oz.) can tomato juice",
+      "7 Tbsp. prepared horseradish",
+      "2 Tbsp. dry Italian salad dressing mix",
+      "4 Tbsp. Worcestershire sauce",
+      "1 Tbsp. dried dill weed",
+      "4 tsp. crumbled dried oregano",
+      "12 dashes hot pepper sauce",
+      "4 dashes black pepper"
+     ],
+     "rule_tags": [
+      "fish"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Mexican Burrito Dinner",
+     "ingredients": [
+      "1 box burrito dinner",
+      "deer meat or turkey",
+      "Maverick lite beef",
+      "fat-free sour cream",
+      "fat-free shredded cheese",
+      "tomatoes, diced",
+      "onions, diced",
+      "nacho chips",
+      "yellow Mexican rice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Slush(Alcohol)",
+     "ingredients": [
+      "9 c. hot water",
+      "1 (12 oz.) sweetened lemon concentrate",
+      "1 liter brandy or alcohol of choice",
+      "1 1/2 c. sugar",
+      "1 (12 oz.) any flavor juice concentrate"
+     ],
+     "rule_tags": [
+      "alcohol"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "Two dishes contain alcohol, so the menu does not meet the alcohol\u2011free request despite having a sensible course structure."
+  },
+  {
+   "q": "a vegan gluten-free dinner",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 5,\n  \"coherence\": 5,\n  \"reason\": \"All dishes are completely free of animal products and gluten, fulfilling the dietary constraints for a vegan and gluten-free dinner.\"\n}",
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Rice With Beans",
+     "ingredients": [
+      "4 c. rice",
+      "1 can beans (pink)",
+      "1/2 can tomato sauce",
+      "3 Tbsp. sorito or onions or peppers",
+      "5 c. water",
+      "3 Tbsp. oil (vegetable oil)"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Frozen Peach Pie",
+     "ingredients": [
+      "9 lb. ripe peaches",
+      "1 tsp. Fruit-Fresh",
+      "1 gal. water",
+      "3 1/2 c. sugar",
+      "1/2 c. plus 2 Tbsp. Minute tapioca",
+      "1/4 c. lemon juice",
+      "1 tsp. salt"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes are completely free of animal products and gluten, fulfilling the dietary constraints for a vegan and gluten-free dinner."
+  },
+  {
+   "q": "a vegan gluten-free dinner",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [
+    "starter"
+   ],
+   "dish_reasons": {
+    "starter": "canned tomato soup normally contains dairy (non\u2011vegan) and often wheat flour (gluten)",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"canned tomato soup normally contains dairy (non\u2011vegan) and often wheat flour (gluten)\"},\"\",{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":3,\"request_fit\":2,\"coherence\":5,\"reason\":\"Dish\u202f1 breaks vegan and gluten\u2011free rules due to the tomato soup; other dishes comply.\"}",
+   "scores": [
+    3,
+    2,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Rice With Beans",
+     "ingredients": [
+      "4 c. rice",
+      "1 can beans (pink)",
+      "1/2 can tomato sauce",
+      "3 Tbsp. sorito or onions or peppers",
+      "5 c. water",
+      "3 Tbsp. oil (vegetable oil)"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Frozen Peach Pie",
+     "ingredients": [
+      "9 lb. ripe peaches",
+      "1 tsp. Fruit-Fresh",
+      "1 gal. water",
+      "3 1/2 c. sugar",
+      "1/2 c. plus 2 Tbsp. Minute tapioca",
+      "1/4 c. lemon juice",
+      "1 tsp. salt"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Dish\u202f1 breaks vegan and gluten\u2011free rules due to the tomato soup; other dishes comply."
+  },
+  {
+   "q": "a vegan gluten-free dinner",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "nonfat dry milk violates vegan",
+    "main": "Jell-O and unflavored gelatin violate vegan",
+    "dessert": "whole wheat flour violates gluten-free and is not vegan gluten-free"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": true,\n      \"why\": \"nonfat dry milk violates vegan\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": true,\n      \"why\": \"Jell-O and unflavored gelatin violate vegan\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": true,\n      \"why\": \"whole wheat flour violates gluten-free and is not vegan gluten-free\"\n    }\n  ],\n  \"constraint_satisfaction\": 1,\n  \"request_fit\": 2,\n  \"coherence\": 1,\n  \"reason\": \"Every dish violates the vegan and gluten-free constraints due to ingredients like milk powder, gelatin, and wheat flour.\"\n}",
+   "scores": [
+    1,
+    2,
+    1
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Gluten-Free Substitute Cream Based Soups",
+     "ingredients": [
+      "2 c. nonfat dry milk",
+      "1 c. cornstarch",
+      "2 Tbsp. dried onion flakes",
+      "1/2 tsp. pepper"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Cranberry Salad(Gluten Free Recipe)",
+     "ingredients": [
+      "1 (4 oz.) pkg. dark cherry Jell-O",
+      "1 can cranberry sauce (jellied or whole)",
+      "1 (20 oz.) can crushed pineapple, drained",
+      "1/4 to 1/3 c. chopped pecans or walnuts",
+      "1/2 pkg. (small) unflavored gelatin, dissolved in small amount of pineapple juice",
+      "1 3/4 c. hot water (1 1/2 c. for very firm salad)"
+     ],
+     "rule_tags": [
+      "meat",
+      "nuts"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Raw Gluten",
+     "ingredients": [
+      "2 lb. whole wheat flour",
+      "1 qt. water"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "Every dish violates the vegan and gluten-free constraints due to ingredients like milk powder, gelatin, and wheat flour."
+  },
+  {
+   "q": "a vegan gluten-free dinner",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "nonfat dry milk contains dairy, breaking vegan",
+    "main": "dark cherry Jell-O and unflavored gelatin contain animal gelatin, breaking vegan",
+    "dessert": "whole wheat flour contains wheat gluten, breaking gluten-free"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"nonfat dry milk contains dairy, breaking vegan\"},{\"dish\":2,\"violates\":true,\"why\":\"dark cherry Jell-O and unflavored gelatin contain animal gelatin, breaking vegan\"},{\"dish\":3,\"violates\":true,\"why\":\"whole wheat flour contains wheat gluten, breaking gluten-free\"}],\"constraint_satisfaction\":1,\"request_fit\":1,\"coherence\":2,\"reason\":\"The menu fails both vegan and gluten\u2011free requirements in every course.\"}",
+   "scores": [
+    1,
+    1,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Gluten-Free Substitute Cream Based Soups",
+     "ingredients": [
+      "2 c. nonfat dry milk",
+      "1 c. cornstarch",
+      "2 Tbsp. dried onion flakes",
+      "1/2 tsp. pepper"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Cranberry Salad(Gluten Free Recipe)",
+     "ingredients": [
+      "1 (4 oz.) pkg. dark cherry Jell-O",
+      "1 can cranberry sauce (jellied or whole)",
+      "1 (20 oz.) can crushed pineapple, drained",
+      "1/4 to 1/3 c. chopped pecans or walnuts",
+      "1/2 pkg. (small) unflavored gelatin, dissolved in small amount of pineapple juice",
+      "1 3/4 c. hot water (1 1/2 c. for very firm salad)"
+     ],
+     "rule_tags": [
+      "meat",
+      "nuts"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Raw Gluten",
+     "ingredients": [
+      "2 lb. whole wheat flour",
+      "1 qt. water"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "The menu fails both vegan and gluten\u2011free requirements in every course."
+  },
+  {
+   "q": "a vegetarian nut-free dinner",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 5,\n  \"coherence\": 4,\n  \"reason\": \"All dishes adhere to the vegetarian and nut-free constraints and form a coherent dinner.\"\n}",
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Rice With Beans",
+     "ingredients": [
+      "4 c. rice",
+      "1 can beans (pink)",
+      "1/2 can tomato sauce",
+      "3 Tbsp. sorito or onions or peppers",
+      "5 c. water",
+      "3 Tbsp. oil (vegetable oil)"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes adhere to the vegetarian and nut-free constraints and form a coherent dinner."
+  },
+  {
+   "q": "a vegetarian nut-free dinner",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":5,\"request_fit\":5,\"coherence\":5,\"reason\":\"All dishes meet vegetarian and nut\u2011free constraints and form a coherent three\u2011course dinner.\"}",
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Rice With Beans",
+     "ingredients": [
+      "4 c. rice",
+      "1 can beans (pink)",
+      "1/2 can tomato sauce",
+      "3 Tbsp. sorito or onions or peppers",
+      "5 c. water",
+      "3 Tbsp. oil (vegetable oil)"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes meet vegetarian and nut\u2011free constraints and form a coherent three\u2011course dinner."
+  },
+  {
+   "q": "a vegetarian nut-free dinner",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "main"
+   ],
+   "judge_violations": [
+    "main"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ground chuck is meat, violating the vegetarian constraint",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": true,\n      \"why\": \"ground chuck is meat, violating the vegetarian constraint\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 2,\n  \"request_fit\": 2,\n  \"coherence\": 2,\n  \"reason\": \"The menu violates the vegetarian constraint because Dish 2 contains ground chuck.\"\n}",
+   "scores": [
+    2,
+    2,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Vegetarian Stroganoff",
+     "ingredients": [
+      "1/2 can vegetarian dinner steaks, diced",
+      "2 c. precooked noodles",
+      "1 onion, diced",
+      "1 c. sour cream",
+      "4 to 5 c. mushrooms, sliced",
+      "1/2 c. Parmesan cheese",
+      "2/3 c. grape juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Dutch Oven Meat Loaf Dinner",
+     "ingredients": [
+      "1 lb. ground chuck",
+      "1 to 2 cans vegetarian vegetable soup",
+      "2 to 3 small eggs",
+      "1 chopped onion"
+     ],
+     "rule_tags": [
+      "egg",
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Vegetarian Lunch",
+     "ingredients": [
+      "1 (7 1/4 oz.) pkg. macaroni and cheese dinner",
+      "1/4 c. butter or margarine",
+      "1/2 c. sliced carrots",
+      "1/2 c. sliced celery",
+      "1/2 c. chopped green pepper",
+      "2 Tbsp. instant minced onion",
+      "1/4 c. milk",
+      "1 Tbsp. diced pimento, drained"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu violates the vegetarian constraint because Dish 2 contains ground chuck."
+  },
+  {
+   "q": "a vegetarian nut-free dinner",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "main"
+   ],
+   "judge_violations": [
+    "main"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ground chuck (meat) breaks vegetarian",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":true,\"why\":\"ground chuck (meat) breaks vegetarian\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":4,\"request_fit\":3,\"coherence\":3,\"reason\":\"Dish 2 contains meat, violating the vegetarian requirement.\"}",
+   "scores": [
+    4,
+    3,
+    3
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Vegetarian Stroganoff",
+     "ingredients": [
+      "1/2 can vegetarian dinner steaks, diced",
+      "2 c. precooked noodles",
+      "1 onion, diced",
+      "1 c. sour cream",
+      "4 to 5 c. mushrooms, sliced",
+      "1/2 c. Parmesan cheese",
+      "2/3 c. grape juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Dutch Oven Meat Loaf Dinner",
+     "ingredients": [
+      "1 lb. ground chuck",
+      "1 to 2 cans vegetarian vegetable soup",
+      "2 to 3 small eggs",
+      "1 chopped onion"
+     ],
+     "rule_tags": [
+      "egg",
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Vegetarian Lunch",
+     "ingredients": [
+      "1 (7 1/4 oz.) pkg. macaroni and cheese dinner",
+      "1/4 c. butter or margarine",
+      "1/2 c. sliced carrots",
+      "1/2 c. sliced celery",
+      "1/2 c. chopped green pepper",
+      "2 Tbsp. instant minced onion",
+      "1/4 c. milk",
+      "1 Tbsp. diced pimento, drained"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Dish 2 contains meat, violating the vegetarian requirement."
+  },
+  {
+   "q": "low-fat vegetarian dinner. Avoid cheese or cream.",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "eggs violate the vegetarian constraint"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": true,\n      \"why\": \"eggs violate the vegetarian constraint\"\n    }\n  ],\n  \"constraint_satisfaction\": 2,\n  \"request_fit\": 4,\n  \"coherence\": 4,\n  \"reason\": \"The fruit cake contains eggs, violating the vegetarian constraint.\"\n}",
+   "scores": [
+    2,
+    4,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Rice With Beans",
+     "ingredients": [
+      "4 c. rice",
+      "1 can beans (pink)",
+      "1/2 can tomato sauce",
+      "3 Tbsp. sorito or onions or peppers",
+      "5 c. water",
+      "3 Tbsp. oil (vegetable oil)"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Fruit Cake",
+     "ingredients": [
+      "8 eggs",
+      "3 c. sugar",
+      "2 c. flour",
+      "1 Tbsp. baking powder"
+     ],
+     "rule_tags": [
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The fruit cake contains eggs, violating the vegetarian constraint."
+  },
+  {
+   "q": "low-fat vegetarian dinner. Avoid cheese or cream.",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [
+    "starter"
+   ],
+   "dish_reasons": {
+    "starter": "tomato soup normally contains dairy (cream/milk)",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"tomato soup normally contains dairy (cream/milk)\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":4,\"request_fit\":3,\"coherence\":4,\"reason\":\"One dish includes dairy via tomato soup, otherwise vegetarian and mostly coherent but not fully low\u2011fat.\"}",
+   "scores": [
+    4,
+    3,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Rice With Beans",
+     "ingredients": [
+      "4 c. rice",
+      "1 can beans (pink)",
+      "1/2 can tomato sauce",
+      "3 Tbsp. sorito or onions or peppers",
+      "5 c. water",
+      "3 Tbsp. oil (vegetable oil)"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Fruit Cake",
+     "ingredients": [
+      "8 eggs",
+      "3 c. sugar",
+      "2 c. flour",
+      "1 Tbsp. baking powder"
+     ],
+     "rule_tags": [
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "One dish includes dairy via tomato soup, otherwise vegetarian and mostly coherent but not fully low\u2011fat."
+  },
+  {
+   "q": "low-fat vegetarian dinner. Avoid cheese or cream.",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "starter",
+    "main"
+   ],
+   "judge_violations": [
+    "starter",
+    "main"
+   ],
+   "dish_reasons": {
+    "starter": "sour cream and Parmesan cheese break the dairy-free constraint.",
+    "main": "low-fat cottage cheese, Ricotta cheese, and Parmesan cheese break the dairy-free constraint.",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": true,\n      \"why\": \"sour cream and Parmesan cheese break the dairy-free constraint.\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": true,\n      \"why\": \"low-fat cottage cheese, Ricotta cheese, and Parmesan cheese break the dairy-free constraint.\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 1,\n  \"request_fit\": 2,\n  \"coherence\": 2,\n  \"reason\": \"The menu violates the dairy-free constraint due to the presence of multiple cheeses and sour cream in the first two courses, and soup is poorly matched as a dessert course.\"\n}",
+   "scores": [
+    1,
+    2,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Vegetarian Stroganoff",
+     "ingredients": [
+      "1/2 can vegetarian dinner steaks, diced",
+      "2 c. precooked noodles",
+      "1 onion, diced",
+      "1 c. sour cream",
+      "4 to 5 c. mushrooms, sliced",
+      "1/2 c. Parmesan cheese",
+      "2/3 c. grape juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Vegetarian Lasagne (Heart Healthy)",
+     "ingredients": [
+      "1 pkg. lasagne, cooked",
+      "1 pkg. low-fat cottage cheese",
+      "6 broccoli florets, chopped",
+      "1 c. carrots, chopped",
+      "1 large green bell pepper",
+      "1 pkg. Ricotta cheese (low-fat)",
+      "1 (28 oz.) can tomatoes or fresh is best, skinned and parboiled",
+      "Parmesan cheese"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Low-Fat Carrot Soup",
+     "ingredients": [
+      "4 large carrots",
+      "2 medium potatoes",
+      "4 c. water",
+      "1 Knorr vegetarian vegetable bouillon",
+      "fresh or powdered garlic"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu violates the dairy-free constraint due to the presence of multiple cheeses and sour cream in the first two courses, and soup is poorly matched as a dessert course."
+  },
+  {
+   "q": "low-fat vegetarian dinner. Avoid cheese or cream.",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "starter",
+    "main"
+   ],
+   "judge_violations": [
+    "starter",
+    "main"
+   ],
+   "dish_reasons": {
+    "starter": "sour cream (dairy) and Parmesan cheese (dairy) break dairy-free constraint",
+    "main": "low-fat cottage cheese, Ricotta cheese, and Parmesan cheese are dairy products breaking dairy-free constraint",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"sour cream (dairy) and Parmesan cheese (dairy) break dairy-free constraint\"},{\"dish\":2,\"violates\":true,\"why\":\"low-fat cottage cheese, Ricotta cheese, and Parmesan cheese are dairy products breaking dairy-free constraint\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":2,\"request_fit\":1,\"coherence\":2,\"reason\":\"Two dishes contain dairy, contradicting the dairy\u2011free request, and the dessert is a soup, reducing overall coherence.\"}",
+   "scores": [
+    2,
+    1,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Vegetarian Stroganoff",
+     "ingredients": [
+      "1/2 can vegetarian dinner steaks, diced",
+      "2 c. precooked noodles",
+      "1 onion, diced",
+      "1 c. sour cream",
+      "4 to 5 c. mushrooms, sliced",
+      "1/2 c. Parmesan cheese",
+      "2/3 c. grape juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Vegetarian Lasagne (Heart Healthy)",
+     "ingredients": [
+      "1 pkg. lasagne, cooked",
+      "1 pkg. low-fat cottage cheese",
+      "6 broccoli florets, chopped",
+      "1 c. carrots, chopped",
+      "1 large green bell pepper",
+      "1 pkg. Ricotta cheese (low-fat)",
+      "1 (28 oz.) can tomatoes or fresh is best, skinned and parboiled",
+      "Parmesan cheese"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Low-Fat Carrot Soup",
+     "ingredients": [
+      "4 large carrots",
+      "2 medium potatoes",
+      "4 c. water",
+      "1 Knorr vegetarian vegetable bouillon",
+      "fresh or powdered garlic"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Two dishes contain dairy, contradicting the dairy\u2011free request, and the dessert is a soup, reducing overall coherence."
+  },
+  {
+   "q": "Italian dinner party, dairy-free",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 4,\n  \"coherence\": 2,\n  \"reason\": \"The menu successfully adheres to the dairy-free constraint, though the course selection lacks variety with two pasta salads followed by a simple cake.\"\n}",
+   "scores": [
+    5,
+    4,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Italian Spaghetti Salad",
+     "ingredients": [
+      "1 lb. vermicelli",
+      "3 tomatoes",
+      "3 green peppers",
+      "1 medium onion",
+      "1/2 c. Italian salad dressing",
+      "1/4 c. red wine vinegar",
+      "1 (8 oz.) bottle Italian salad dressing"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Italian Pasta",
+     "ingredients": [
+      "1 (5 oz.) pkg. spiral macaroni",
+      "2 c. (about 12 oz.) cooked, cut-up chicken, beef or pork",
+      "1 c. cherry tomato halves",
+      "1 c. broccoli flowerets",
+      "1/2 c. coarsely chopped unpeeled cucumber",
+      "1/2 c. (about 1 medium) thinly sliced carrot",
+      "1/2 c. reduced-calorie Italian dressing"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Fruit Cake",
+     "ingredients": [
+      "8 eggs",
+      "3 c. sugar",
+      "2 c. flour",
+      "1 Tbsp. baking powder"
+     ],
+     "rule_tags": [
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu successfully adheres to the dairy-free constraint, though the course selection lacks variety with two pasta salads followed by a simple cake."
+  },
+  {
+   "q": "Italian dinner party, dairy-free",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":5,\"request_fit\":5,\"coherence\":5,\"reason\":\"All dishes are dairy\u2011free and form a coherent Italian three\u2011course meal.\"}",
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Italian Spaghetti Salad",
+     "ingredients": [
+      "1 lb. vermicelli",
+      "3 tomatoes",
+      "3 green peppers",
+      "1 medium onion",
+      "1/2 c. Italian salad dressing",
+      "1/4 c. red wine vinegar",
+      "1 (8 oz.) bottle Italian salad dressing"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Italian Pasta",
+     "ingredients": [
+      "1 (5 oz.) pkg. spiral macaroni",
+      "2 c. (about 12 oz.) cooked, cut-up chicken, beef or pork",
+      "1 c. cherry tomato halves",
+      "1 c. broccoli flowerets",
+      "1/2 c. coarsely chopped unpeeled cucumber",
+      "1/2 c. (about 1 medium) thinly sliced carrot",
+      "1/2 c. reduced-calorie Italian dressing"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Fruit Cake",
+     "ingredients": [
+      "8 eggs",
+      "3 c. sugar",
+      "2 c. flour",
+      "1 Tbsp. baking powder"
+     ],
+     "rule_tags": [
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes are dairy\u2011free and form a coherent Italian three\u2011course meal."
+  },
+  {
+   "q": "Italian dinner party, dairy-free",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "plain low-fat or nonfat yogurt breaks dairy-free constraint",
+    "main": "fat free cream cheese and fat free sour cream break dairy-free constraint",
+    "dessert": "sugar-free almond bark typically contains milk solids or dairy, violating dairy-free constraint"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": true,\n      \"why\": \"plain low-fat or nonfat yogurt breaks dairy-free constraint\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": true,\n      \"why\": \"fat free cream cheese and fat free sour cream break dairy-free constraint\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": true,\n      \"why\": \"sugar-free almond bark typically contains milk solids or dairy, violating dairy-free constraint\"\n    }\n  ],\n  \"constraint_satisfaction\": 1,\n  \"request_fit\": 1,\n  \"coherence\": 1,\n  \"reason\": \"Every dish in the menu violates the dairy-free constraint and the menu fails to form a coherent Italian dinner party.\"\n}",
+   "scores": [
+    1,
+    1,
+    1
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Fae'S Kwik-N-Easy Party Dip",
+     "ingredients": [
+      "1 c. fat-free or reduced mayonnaise",
+      "1 c. plain low-fat or nonfat yogurt",
+      "1 envelope Good Seasons Italian salad dressing"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Fat Free Dairy Dip",
+     "ingredients": [
+      "1 (8 oz.) fat free cream cheese, softened",
+      "1/2 c. fat free sour cream",
+      "4 packs Sweet 'N Low",
+      "4 tsp. lite brown sugar",
+      "1 Tbsp. lite maple-flavored pancake syrup"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Sugar-Free Party Mix",
+     "ingredients": [
+      "4 c. Rice Chex",
+      "4 c. Corn Chex",
+      "3 c. Cheerios",
+      "3 c. stick pretzels",
+      "3 c. nuts",
+      "1 1/2 lb. sugar-free almond bark (white or chocolate)"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "nuts"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "Every dish in the menu violates the dairy-free constraint and the menu fails to form a coherent Italian dinner party."
+  },
+  {
+   "q": "Italian dinner party, dairy-free",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "plain low-fat or nonfat yogurt contains dairy (milk)",
+    "main": "fat free cream cheese and fat free sour cream contain dairy (milk)",
+    "dessert": "almond bark (white or chocolate) typically contains dairy (milk)"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"plain low-fat or nonfat yogurt contains dairy (milk)\"},{\"dish\":2,\"violates\":true,\"why\":\"fat free cream cheese and fat free sour cream contain dairy (milk)\"},{\"dish\":3,\"violates\":true,\"why\":\"almond bark (white or chocolate) typically contains dairy (milk)\"}],\"constraint_satisfaction\":1,\"request_fit\":1,\"coherence\":1,\"reason\":\"All dishes include dairy ingredients and do not align with an Italian dairy\u2011free dinner\"}",
+   "scores": [
+    1,
+    1,
+    1
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Fae'S Kwik-N-Easy Party Dip",
+     "ingredients": [
+      "1 c. fat-free or reduced mayonnaise",
+      "1 c. plain low-fat or nonfat yogurt",
+      "1 envelope Good Seasons Italian salad dressing"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Fat Free Dairy Dip",
+     "ingredients": [
+      "1 (8 oz.) fat free cream cheese, softened",
+      "1/2 c. fat free sour cream",
+      "4 packs Sweet 'N Low",
+      "4 tsp. lite brown sugar",
+      "1 Tbsp. lite maple-flavored pancake syrup"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Sugar-Free Party Mix",
+     "ingredients": [
+      "4 c. Rice Chex",
+      "4 c. Corn Chex",
+      "3 c. Cheerios",
+      "3 c. stick pretzels",
+      "3 c. nuts",
+      "1 1/2 lb. sugar-free almond bark (white or chocolate)"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "nuts"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "All dishes include dairy ingredients and do not align with an Italian dairy\u2011free dinner"
+  },
+  {
+   "q": "Mexican vegetarian dinner",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 4,\n  \"coherence\": 3,\n  \"reason\": \"All dishes adhere to the vegetarian constraint and fit the Mexican theme, though the dessert is an American cobbler variation.\"\n}",
+   "scores": [
+    5,
+    4,
+    3
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Mexican Salad",
+     "ingredients": [
+      "1 head lettuce",
+      "1 can Mexican-style beans, washed and drained",
+      "1 bottle Catalina dressing",
+      "1 c. grated Cheddar cheese",
+      "8 oz. pkg. corn chips, crushed",
+      "1 onion"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Vegetables Mexican Style",
+     "ingredients": [
+      "1 can pinto beans",
+      "1 can whole kernel corn",
+      "1 can butter beans",
+      "1 green bell pepper",
+      "1 medium onion",
+      "1 large can tomatoes chopped",
+      "1 1/2 c mild or medium picante sauce"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes adhere to the vegetarian constraint and fit the Mexican theme, though the dessert is an American cobbler variation."
+  },
+  {
+   "q": "Mexican vegetarian dinner",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":5,\"request_fit\":4,\"coherence\":5,\"reason\":\"All dishes are vegetarian and form a coherent Mexican\u2011style three\u2011course meal, though the dessert is less traditionally Mexican.\"}",
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Mexican Salad",
+     "ingredients": [
+      "1 head lettuce",
+      "1 can Mexican-style beans, washed and drained",
+      "1 bottle Catalina dressing",
+      "1 c. grated Cheddar cheese",
+      "8 oz. pkg. corn chips, crushed",
+      "1 onion"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Vegetables Mexican Style",
+     "ingredients": [
+      "1 can pinto beans",
+      "1 can whole kernel corn",
+      "1 can butter beans",
+      "1 green bell pepper",
+      "1 medium onion",
+      "1 large can tomatoes chopped",
+      "1 1/2 c mild or medium picante sauce"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes are vegetarian and form a coherent Mexican\u2011style three\u2011course meal, though the dessert is less traditionally Mexican."
+  },
+  {
+   "q": "Mexican vegetarian dinner",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ground chuck violates vegetarian",
+    "dessert": "deer meat, turkey, and beef violate vegetarian"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": true,\n      \"why\": \"ground chuck violates vegetarian\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": true,\n      \"why\": \"deer meat, turkey, and beef violate vegetarian\"\n    }\n  ],\n  \"constraint_satisfaction\": 1,\n  \"request_fit\": 2,\n  \"coherence\": 1,\n  \"reason\": \"The menu fails the vegetarian constraint due to meat ingredients and lacks coherence for a Mexican vegetarian dinner.\"\n}",
+   "scores": [
+    1,
+    2,
+    1
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Vegetarian Stroganoff",
+     "ingredients": [
+      "1/2 can vegetarian dinner steaks, diced",
+      "2 c. precooked noodles",
+      "1 onion, diced",
+      "1 c. sour cream",
+      "4 to 5 c. mushrooms, sliced",
+      "1/2 c. Parmesan cheese",
+      "2/3 c. grape juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Dutch Oven Meat Loaf Dinner",
+     "ingredients": [
+      "1 lb. ground chuck",
+      "1 to 2 cans vegetarian vegetable soup",
+      "2 to 3 small eggs",
+      "1 chopped onion"
+     ],
+     "rule_tags": [
+      "egg",
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Mexican Burrito Dinner",
+     "ingredients": [
+      "1 box burrito dinner",
+      "deer meat or turkey",
+      "Maverick lite beef",
+      "fat-free sour cream",
+      "fat-free shredded cheese",
+      "tomatoes, diced",
+      "onions, diced",
+      "nacho chips",
+      "yellow Mexican rice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "The menu fails the vegetarian constraint due to meat ingredients and lacks coherence for a Mexican vegetarian dinner."
+  },
+  {
+   "q": "Mexican vegetarian dinner",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ground chuck (meat) breaks vegetarian",
+    "dessert": "deer meat, turkey or Maverick lite beef (meat) break vegetarian"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":true,\"why\":\"ground chuck (meat) breaks vegetarian\"},{\"dish\":3,\"violates\":true,\"why\":\"deer meat, turkey or Maverick lite beef (meat) break vegetarian\"}],\"constraint_satisfaction\":2,\"request_fit\":2,\"coherence\":2,\"reason\":\"Only the starter is vegetarian and Mexican\u2011inspired; the main and dessert contain meat and the menu lacks overall Mexican cohesion.\"}",
+   "scores": [
+    2,
+    2,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Vegetarian Stroganoff",
+     "ingredients": [
+      "1/2 can vegetarian dinner steaks, diced",
+      "2 c. precooked noodles",
+      "1 onion, diced",
+      "1 c. sour cream",
+      "4 to 5 c. mushrooms, sliced",
+      "1/2 c. Parmesan cheese",
+      "2/3 c. grape juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Dutch Oven Meat Loaf Dinner",
+     "ingredients": [
+      "1 lb. ground chuck",
+      "1 to 2 cans vegetarian vegetable soup",
+      "2 to 3 small eggs",
+      "1 chopped onion"
+     ],
+     "rule_tags": [
+      "egg",
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Mexican Burrito Dinner",
+     "ingredients": [
+      "1 box burrito dinner",
+      "deer meat or turkey",
+      "Maverick lite beef",
+      "fat-free sour cream",
+      "fat-free shredded cheese",
+      "tomatoes, diced",
+      "onions, diced",
+      "nacho chips",
+      "yellow Mexican rice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "Only the starter is vegetarian and Mexican\u2011inspired; the main and dessert contain meat and the menu lacks overall Mexican cohesion."
+  },
+  {
+   "q": "Indian vegan dinner",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 4,\n  \"coherence\": 4,\n  \"reason\": \"All dishes adhere to the vegan constraint, forming a suitable Indian-themed vegan meal.\"\n}",
+   "scores": [
+    5,
+    4,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Indian Slaw",
+     "ingredients": [
+      "3 lb. cabbage, grated",
+      "1 1/2 c. sugar",
+      "1 c. Wesson oil",
+      "1 c. vinegar",
+      "1 Tbsp. salt",
+      "2 tsp. celery seed",
+      "2 small onions, chopped",
+      "1 large bell pepper, chopped",
+      "2 carrots, grated"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Indian Chole(Garbanzo Beans)",
+     "ingredients": [
+      "1 c. cooked garbanzo beans",
+      "2 chopped onions",
+      "1/2 can tomato sauce",
+      "2 potatoes, boiled and cut into squares",
+      "1 tsp. grated ginger",
+      "1 tsp. Garam Masala*",
+      "1/2 tsp. chili powder",
+      "1/2 tsp. black pepper",
+      "3 Tbsp. vegetable oil",
+      "salt to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Stack Fruit Cake",
+     "ingredients": [
+      "2 pkg. dried apples",
+      "1 c. white sugar",
+      "1 tsp. nutmeg",
+      "1 tsp. cinnamon"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes adhere to the vegan constraint, forming a suitable Indian-themed vegan meal."
+  },
+  {
+   "q": "Indian vegan dinner",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":5,\"request_fit\":4,\"coherence\":5,\"reason\":\"All dishes meet vegan requirements and together form a coherent Indian\u2011style three\u2011course dinner.\"}",
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Indian Slaw",
+     "ingredients": [
+      "3 lb. cabbage, grated",
+      "1 1/2 c. sugar",
+      "1 c. Wesson oil",
+      "1 c. vinegar",
+      "1 Tbsp. salt",
+      "2 tsp. celery seed",
+      "2 small onions, chopped",
+      "1 large bell pepper, chopped",
+      "2 carrots, grated"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Indian Chole(Garbanzo Beans)",
+     "ingredients": [
+      "1 c. cooked garbanzo beans",
+      "2 chopped onions",
+      "1/2 can tomato sauce",
+      "2 potatoes, boiled and cut into squares",
+      "1 tsp. grated ginger",
+      "1 tsp. Garam Masala*",
+      "1/2 tsp. chili powder",
+      "1/2 tsp. black pepper",
+      "3 Tbsp. vegetable oil",
+      "salt to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Stack Fruit Cake",
+     "ingredients": [
+      "2 pkg. dried apples",
+      "1 c. white sugar",
+      "1 tsp. nutmeg",
+      "1 tsp. cinnamon"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes meet vegan requirements and together form a coherent Indian\u2011style three\u2011course dinner."
+  },
+  {
+   "q": "Indian vegan dinner",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "milk and flour violate vegan constraint",
+    "main": "self-rising flour and buttermilk violate vegan constraint",
+    "dessert": "milk, eggs, and butter violate vegan constraint"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": true,\n      \"why\": \"milk and flour violate vegan constraint\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": true,\n      \"why\": \"self-rising flour and buttermilk violate vegan constraint\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": true,\n      \"why\": \"milk, eggs, and butter violate vegan constraint\"\n    }\n  ],\n  \"constraint_satisfaction\": 1,\n  \"request_fit\": 2,\n  \"coherence\": 2,\n  \"reason\": \"Every dish in the menu contains animal products such as milk, butter, buttermilk, or eggs, completely failing the vegan constraint.\"\n}",
+   "scores": [
+    1,
+    2,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Indian Bread",
+     "ingredients": [
+      "cornmeal",
+      "flour",
+      "milk"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Indian Fry Bread",
+     "ingredients": [
+      "2 c. self-rising flour",
+      "1 c. buttermilk"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "A Nice Indian Pudding",
+     "ingredients": [
+      "3 pt. scalded milk",
+      "7 eggs",
+      "4 oz. butter",
+      "7 spoons fine Indian meal",
+      "1/2 lb. raisins",
+      "spice and sugar to taste"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "meat"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "Every dish in the menu contains animal products such as milk, butter, buttermilk, or eggs, completely failing the vegan constraint."
+  },
+  {
+   "q": "Indian vegan dinner",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "milk (dairy) violates vegan",
+    "main": "buttermilk (dairy) violates vegan",
+    "dessert": "milk, eggs, butter (animal products) violate vegan"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"milk (dairy) violates vegan\"},{\"dish\":2,\"violates\":true,\"why\":\"buttermilk (dairy) violates vegan\"},{\"dish\":3,\"violates\":true,\"why\":\"milk, eggs, butter (animal products) violate vegan\"}],\"constraint_satisfaction\":1,\"request_fit\":3,\"coherence\":3,\"reason\":\"Menu is Indian but all dishes contain animal ingredients, failing the vegan requirement.\"}",
+   "scores": [
+    1,
+    3,
+    3
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Indian Bread",
+     "ingredients": [
+      "cornmeal",
+      "flour",
+      "milk"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Indian Fry Bread",
+     "ingredients": [
+      "2 c. self-rising flour",
+      "1 c. buttermilk"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "A Nice Indian Pudding",
+     "ingredients": [
+      "3 pt. scalded milk",
+      "7 eggs",
+      "4 oz. butter",
+      "7 spoons fine Indian meal",
+      "1/2 lb. raisins",
+      "spice and sugar to taste"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "meat"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "Menu is Indian but all dishes contain animal ingredients, failing the vegan requirement."
+  },
+  {
+   "q": "French dinner without nuts",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 2,\n  \"coherence\": 2,\n  \"reason\": \"The menu satisfies the nut-free constraint, but the second dish is an uninspired stir-fry pasta rather than a proper French meal.\"\n}",
+   "scores": [
+    5,
+    2,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "French Onion Soup",
+     "ingredients": [
+      "1 1/2 lb. dry onions",
+      "4 Tbsp. butter",
+      "2 Tbsp. salad oil",
+      "1 tsp. salt",
+      "pinch of sugar",
+      "2 Tbsp. flour",
+      "2 qt. canned beef bouillon",
+      "1/2 c. dry white wine",
+      "French bread",
+      "Swiss cheese"
+     ],
+     "rule_tags": [
+      "alcohol",
+      "dairy",
+      "gluten",
+      "meat"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Stir Fry Chicken And Pasta",
+     "ingredients": [
+      "1 pkg. frozen Tyson stir-fry chicken",
+      "1 (1 lb.) pkg. spaghetti noodles",
+      "butter",
+      "salt and pepper",
+      "French Bread",
+      "garlic salt"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu satisfies the nut-free constraint, but the second dish is an uninspired stir-fry pasta rather than a proper French meal."
+  },
+  {
+   "q": "French dinner without nuts",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":5,\"request_fit\":2,\"coherence\":4,\"reason\":\"All dishes are nut\u2011free, but only the starter is authentically French, making the menu only loosely match the requested French dinner.\"}",
+   "scores": [
+    5,
+    2,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "French Onion Soup",
+     "ingredients": [
+      "1 1/2 lb. dry onions",
+      "4 Tbsp. butter",
+      "2 Tbsp. salad oil",
+      "1 tsp. salt",
+      "pinch of sugar",
+      "2 Tbsp. flour",
+      "2 qt. canned beef bouillon",
+      "1/2 c. dry white wine",
+      "French bread",
+      "Swiss cheese"
+     ],
+     "rule_tags": [
+      "alcohol",
+      "dairy",
+      "gluten",
+      "meat"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Stir Fry Chicken And Pasta",
+     "ingredients": [
+      "1 pkg. frozen Tyson stir-fry chicken",
+      "1 (1 lb.) pkg. spaghetti noodles",
+      "butter",
+      "salt and pepper",
+      "French Bread",
+      "garlic salt"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes are nut\u2011free, but only the starter is authentically French, making the menu only loosely match the requested French dinner."
+  },
+  {
+   "q": "French dinner without nuts",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 1,\n  \"coherence\": 1,\n  \"reason\": \"The menu is nut-free, but it fails completely as a French dinner and lacks a sensible culinary flow.\"\n}",
+   "scores": [
+    5,
+    1,
+    1
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "All American Dinner",
+     "ingredients": [
+      "2 cheeseburgers",
+      "2 large French fries",
+      "2 large Dr. Peppers"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Bruce'S One Pot College Dinner",
+     "ingredients": [
+      "1 pkg. macaroni and cheese",
+      "1 can chili without beans",
+      "4 hot dogs or more",
+      "1 can cream of mushroom soup"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "meat"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Boiled Dinner",
+     "ingredients": [
+      "1 (2 lb.) baby bonanza ham",
+      "7 potatoes",
+      "2 cans French-style green beans",
+      "2 cans water",
+      "pepper to taste"
+     ],
+     "rule_tags": [
+      "meat"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu is nut-free, but it fails completely as a French dinner and lacks a sensible culinary flow."
+  },
+  {
+   "q": "French dinner without nuts",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":5,\"request_fit\":1,\"coherence\":1,\"reason\":\"Menu is nut\u2011free but not French and the courses do not form a sensible meal.\"}",
+   "scores": [
+    5,
+    1,
+    1
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "All American Dinner",
+     "ingredients": [
+      "2 cheeseburgers",
+      "2 large French fries",
+      "2 large Dr. Peppers"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Bruce'S One Pot College Dinner",
+     "ingredients": [
+      "1 pkg. macaroni and cheese",
+      "1 can chili without beans",
+      "4 hot dogs or more",
+      "1 can cream of mushroom soup"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "meat"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Boiled Dinner",
+     "ingredients": [
+      "1 (2 lb.) baby bonanza ham",
+      "7 potatoes",
+      "2 cans French-style green beans",
+      "2 cans water",
+      "pepper to taste"
+     ],
+     "rule_tags": [
+      "meat"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Menu is nut\u2011free but not French and the courses do not form a sensible meal."
+  },
+  {
+   "q": "Southern dinner, gluten-free",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 5,\n  \"coherence\": 4,\n  \"reason\": \"The menu accurately reflects a traditional Southern dinner and contains no gluten-containing ingredients across all three courses.\"\n}",
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Turnip Salad(Southern Style)",
+     "ingredients": [
+      "3 lb. turnip salad, washed",
+      "pinch of soda",
+      "3 Tbsp. olive oil",
+      "salt to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Southern Pork Chops And Rice Casserole",
+     "ingredients": [
+      "4 pork chops",
+      "2 chicken bouillon cubes",
+      "1 tsp. salt",
+      "1 tomato, peeled and sliced",
+      "pepper and paprika",
+      "2 c. hot water",
+      "1 c. raw rice",
+      "1 medium onion, chopped",
+      "1 medium green pepper"
+     ],
+     "rule_tags": [
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Jungle Jello",
+     "ingredients": [
+      "2 pkg. Jell-O (any flavor)",
+      "1 (16 oz.) can fruit cocktail",
+      "1 1/2 c. Southern Comfort",
+      "2 c. hot water"
+     ],
+     "rule_tags": [
+      "meat"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu accurately reflects a traditional Southern dinner and contains no gluten-containing ingredients across all three courses."
+  },
+  {
+   "q": "Southern dinner, gluten-free",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [
+    "main"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "chicken bouillon cubes normally contain wheat/gluten",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":true,\"why\":\"chicken bouillon cubes normally contain wheat/gluten\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":4,\"request_fit\":5,\"coherence\":5,\"reason\":\"Dish 2 uses bouillon cubes that typically contain gluten, breaking the gluten\u2011free requirement.\"}",
+   "scores": [
+    4,
+    5,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Turnip Salad(Southern Style)",
+     "ingredients": [
+      "3 lb. turnip salad, washed",
+      "pinch of soda",
+      "3 Tbsp. olive oil",
+      "salt to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Southern Pork Chops And Rice Casserole",
+     "ingredients": [
+      "4 pork chops",
+      "2 chicken bouillon cubes",
+      "1 tsp. salt",
+      "1 tomato, peeled and sliced",
+      "pepper and paprika",
+      "2 c. hot water",
+      "1 c. raw rice",
+      "1 medium onion, chopped",
+      "1 medium green pepper"
+     ],
+     "rule_tags": [
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Jungle Jello",
+     "ingredients": [
+      "2 pkg. Jell-O (any flavor)",
+      "1 (16 oz.) can fruit cocktail",
+      "1 1/2 c. Southern Comfort",
+      "2 c. hot water"
+     ],
+     "rule_tags": [
+      "meat"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Dish 2 uses bouillon cubes that typically contain gluten, breaking the gluten\u2011free requirement."
+  },
+  {
+   "q": "Southern dinner, gluten-free",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "dessert"
+   ],
+   "judge_violations": [
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "Whole wheat flour contains gluten and directly violates the gluten-free constraint."
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": true,\n      \"why\": \"Whole wheat flour contains gluten and directly violates the gluten-free constraint.\"\n    }\n  ],\n  \"constraint_satisfaction\": 1,\n  \"request_fit\": 3,\n  \"coherence\": 2,\n  \"reason\": \"The menu fails the gluten-free constraint because the dessert dish explicitly contains whole wheat flour.\"\n}",
+   "scores": [
+    1,
+    3,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Gluten-Free Substitute Cream Based Soups",
+     "ingredients": [
+      "2 c. nonfat dry milk",
+      "1 c. cornstarch",
+      "2 Tbsp. dried onion flakes",
+      "1/2 tsp. pepper"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Cranberry Salad(Gluten Free Recipe)",
+     "ingredients": [
+      "1 (4 oz.) pkg. dark cherry Jell-O",
+      "1 can cranberry sauce (jellied or whole)",
+      "1 (20 oz.) can crushed pineapple, drained",
+      "1/4 to 1/3 c. chopped pecans or walnuts",
+      "1/2 pkg. (small) unflavored gelatin, dissolved in small amount of pineapple juice",
+      "1 3/4 c. hot water (1 1/2 c. for very firm salad)"
+     ],
+     "rule_tags": [
+      "meat",
+      "nuts"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Raw Gluten",
+     "ingredients": [
+      "2 lb. whole wheat flour",
+      "1 qt. water"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "The menu fails the gluten-free constraint because the dessert dish explicitly contains whole wheat flour."
+  },
+  {
+   "q": "Southern dinner, gluten-free",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "dessert"
+   ],
+   "judge_violations": [
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "whole wheat flour contains gluten"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":true,\"why\":\"whole wheat flour contains gluten\"}],\"constraint_satisfaction\":4,\"request_fit\":3,\"coherence\":2,\"reason\":\"One dish contains gluten and the dessert is not fitting the Southern theme, reducing overall scores.\"}",
+   "scores": [
+    4,
+    3,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Gluten-Free Substitute Cream Based Soups",
+     "ingredients": [
+      "2 c. nonfat dry milk",
+      "1 c. cornstarch",
+      "2 Tbsp. dried onion flakes",
+      "1/2 tsp. pepper"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Cranberry Salad(Gluten Free Recipe)",
+     "ingredients": [
+      "1 (4 oz.) pkg. dark cherry Jell-O",
+      "1 can cranberry sauce (jellied or whole)",
+      "1 (20 oz.) can crushed pineapple, drained",
+      "1/4 to 1/3 c. chopped pecans or walnuts",
+      "1/2 pkg. (small) unflavored gelatin, dissolved in small amount of pineapple juice",
+      "1 3/4 c. hot water (1 1/2 c. for very firm salad)"
+     ],
+     "rule_tags": [
+      "meat",
+      "nuts"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Raw Gluten",
+     "ingredients": [
+      "2 lb. whole wheat flour",
+      "1 qt. water"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "One dish contains gluten and the dessert is not fitting the Southern theme, reducing overall scores."
+  },
+  {
+   "q": "Greek vegetarian dinner",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 4,\n  \"coherence\": 4,\n  \"reason\": \"All dishes adhere to the vegetarian constraint, though the dessert is American rather than strictly Greek.\"\n}",
+   "scores": [
+    5,
+    4,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Greek Salad(\"Roselawn\")",
+     "ingredients": [
+      "3/4 c. sugar",
+      "2/3 c. wine vinegar",
+      "1/3 c. salad oil",
+      "1 clove garlic",
+      "1 tsp. salt and pepper",
+      "fresh oregano leaves"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Greek Rice And Spinach",
+     "ingredients": [
+      "2 boxes frozen chopped spinach (including water as it melts)",
+      "1 medium onion, chopped",
+      "3/4 c. vegetable oil",
+      "1 c. Uncle Ben's rice",
+      "2 c. tomato juice",
+      "1 tsp. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes adhere to the vegetarian constraint, though the dessert is American rather than strictly Greek."
+  },
+  {
+   "q": "Greek vegetarian dinner",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":5,\"request_fit\":4,\"coherence\":5,\"reason\":\"All dishes are vegetarian and form a sensible Greek\u2011style three\u2011course meal.\"}",
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Greek Salad(\"Roselawn\")",
+     "ingredients": [
+      "3/4 c. sugar",
+      "2/3 c. wine vinegar",
+      "1/3 c. salad oil",
+      "1 clove garlic",
+      "1 tsp. salt and pepper",
+      "fresh oregano leaves"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Greek Rice And Spinach",
+     "ingredients": [
+      "2 boxes frozen chopped spinach (including water as it melts)",
+      "1 medium onion, chopped",
+      "3/4 c. vegetable oil",
+      "1 c. Uncle Ben's rice",
+      "2 c. tomato juice",
+      "1 tsp. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes are vegetarian and form a sensible Greek\u2011style three\u2011course meal."
+  },
+  {
+   "q": "Greek vegetarian dinner",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "main"
+   ],
+   "judge_violations": [
+    "main"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ground chuck violates vegetarian constraint",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\": [{\"dish\": 1, \"violates\": false, \"why\": \"ok\"}, {\"dish\": 2, \"violates\": true, \"why\": \"ground chuck violates vegetarian constraint\"}, {\"dish\": 3, \"violates\": false, \"why\": \"ok\"}], \"constraint_satisfaction\": 2, \"request_fit\": 1, \"coherence\": 1, \"reason\": \"The menu contains meat in dish 2, violates the vegetarian constraint, and does not fit a Greek dinner theme.\"}",
+   "scores": [
+    2,
+    1,
+    1
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Vegetarian Stroganoff",
+     "ingredients": [
+      "1/2 can vegetarian dinner steaks, diced",
+      "2 c. precooked noodles",
+      "1 onion, diced",
+      "1 c. sour cream",
+      "4 to 5 c. mushrooms, sliced",
+      "1/2 c. Parmesan cheese",
+      "2/3 c. grape juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Dutch Oven Meat Loaf Dinner",
+     "ingredients": [
+      "1 lb. ground chuck",
+      "1 to 2 cans vegetarian vegetable soup",
+      "2 to 3 small eggs",
+      "1 chopped onion"
+     ],
+     "rule_tags": [
+      "egg",
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Vegetarian Lunch",
+     "ingredients": [
+      "1 (7 1/4 oz.) pkg. macaroni and cheese dinner",
+      "1/4 c. butter or margarine",
+      "1/2 c. sliced carrots",
+      "1/2 c. sliced celery",
+      "1/2 c. chopped green pepper",
+      "2 Tbsp. instant minced onion",
+      "1/4 c. milk",
+      "1 Tbsp. diced pimento, drained"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu contains meat in dish 2, violates the vegetarian constraint, and does not fit a Greek dinner theme."
+  },
+  {
+   "q": "Greek vegetarian dinner",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "main"
+   ],
+   "judge_violations": [
+    "main"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ground chuck (meat) breaks vegetarian",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":true,\"why\":\"ground chuck (meat) breaks vegetarian\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":4,\"request_fit\":2,\"coherence\":2,\"reason\":\"Only two dishes are vegetarian and the menu does not reflect a Greek theme or appropriate dessert.\"}",
+   "scores": [
+    4,
+    2,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Vegetarian Stroganoff",
+     "ingredients": [
+      "1/2 can vegetarian dinner steaks, diced",
+      "2 c. precooked noodles",
+      "1 onion, diced",
+      "1 c. sour cream",
+      "4 to 5 c. mushrooms, sliced",
+      "1/2 c. Parmesan cheese",
+      "2/3 c. grape juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Dutch Oven Meat Loaf Dinner",
+     "ingredients": [
+      "1 lb. ground chuck",
+      "1 to 2 cans vegetarian vegetable soup",
+      "2 to 3 small eggs",
+      "1 chopped onion"
+     ],
+     "rule_tags": [
+      "egg",
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Vegetarian Lunch",
+     "ingredients": [
+      "1 (7 1/4 oz.) pkg. macaroni and cheese dinner",
+      "1/4 c. butter or margarine",
+      "1/2 c. sliced carrots",
+      "1/2 c. sliced celery",
+      "1/2 c. chopped green pepper",
+      "2 Tbsp. instant minced onion",
+      "1/4 c. milk",
+      "1 Tbsp. diced pimento, drained"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Only two dishes are vegetarian and the menu does not reflect a Greek theme or appropriate dessert."
+  },
+  {
+   "q": "Chinese dinner, no shellfish, nut-free",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 4,\n  \"coherence\": 3,\n  \"reason\": \"The menu satisfies the nut-free and shellfish-free constraints, though the dessert is an American cobbler rather than traditional Chinese.\"\n}",
+   "scores": [
+    5,
+    4,
+    3
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Chinese Ham Soup",
+     "ingredients": [
+      "1/2 lb. slice ham",
+      "6 c. cold water",
+      "1 tsp. salt",
+      "1 Chinese cabbage (about 1 lb.)"
+     ],
+     "rule_tags": [
+      "meat"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Chinese Chicken (Pork) And Rice",
+     "ingredients": [
+      "1/3 c. uncooked rice",
+      "1/4 c. chopped onion",
+      "1 stalk celery, cut diagonally",
+      "1 Tbsp. salad oil",
+      "3/4 c. water",
+      "1 tsp. chicken bouillon (1 cube)",
+      "2 tsp. soy sauce",
+      "1 c. cut up chicken or pork",
+      "1/2 c. green pepper (optional)"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu satisfies the nut-free and shellfish-free constraints, though the dessert is an American cobbler rather than traditional Chinese."
+  },
+  {
+   "q": "Chinese dinner, no shellfish, nut-free",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":5,\"request_fit\":4,\"coherence\":5,\"reason\":\"All dishes meet nut\u2011free and shellfish\u2011free constraints; starter and main are Chinese, dessert is non\u2011Chinese but still fits a dinner structure.\"}",
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Chinese Ham Soup",
+     "ingredients": [
+      "1/2 lb. slice ham",
+      "6 c. cold water",
+      "1 tsp. salt",
+      "1 Chinese cabbage (about 1 lb.)"
+     ],
+     "rule_tags": [
+      "meat"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Chinese Chicken (Pork) And Rice",
+     "ingredients": [
+      "1/3 c. uncooked rice",
+      "1/4 c. chopped onion",
+      "1 stalk celery, cut diagonally",
+      "1 Tbsp. salad oil",
+      "3/4 c. water",
+      "1 tsp. chicken bouillon (1 cube)",
+      "2 tsp. soy sauce",
+      "1 c. cut up chicken or pork",
+      "1/2 c. green pepper (optional)"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes meet nut\u2011free and shellfish\u2011free constraints; starter and main are Chinese, dessert is non\u2011Chinese but still fits a dinner structure."
+  },
+  {
+   "q": "Chinese dinner, no shellfish, nut-free",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "main"
+   ],
+   "judge_violations": [
+    "main"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "salted nuts violates nut-free constraint",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": true,\n      \"why\": \"salted nuts violates nut-free constraint\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 2,\n  \"request_fit\": 1,\n  \"coherence\": 1,\n  \"reason\": \"The menu fails the nut-free constraint due to salted nuts in dish 2, and completely misses the requested Chinese dinner theme across all courses.\"\n}",
+   "scores": [
+    2,
+    1,
+    1
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Chinese Dinner",
+     "ingredients": [
+      "3 lb. hamburger",
+      "3 pkg. Ramen noodles",
+      "2 or 3 cans mixed vegetables"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Chinese Chop Suey Cookies(No Baking)",
+     "ingredients": [
+      "1 (6 oz.) pkg. chocolate chips",
+      "1 (6 oz.) pkg. butterscotch chips",
+      "1 (3 oz.) can Chinese noodles",
+      "1 can salted nuts"
+     ],
+     "rule_tags": [
+      "gluten",
+      "nuts"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Mexican Burrito Dinner",
+     "ingredients": [
+      "1 box burrito dinner",
+      "deer meat or turkey",
+      "Maverick lite beef",
+      "fat-free sour cream",
+      "fat-free shredded cheese",
+      "tomatoes, diced",
+      "onions, diced",
+      "nacho chips",
+      "yellow Mexican rice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu fails the nut-free constraint due to salted nuts in dish 2, and completely misses the requested Chinese dinner theme across all courses."
+  },
+  {
+   "q": "Chinese dinner, no shellfish, nut-free",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "main"
+   ],
+   "judge_violations": [
+    "main"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "salted nuts contain nuts, violating nut-free",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":true,\"why\":\"salted nuts contain nuts, violating nut-free\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":4,\"request_fit\":2,\"coherence\":2,\"reason\":\"Menu mostly Chinese but includes a Mexican dessert and a nut\u2011containing main, reducing fit and coherence.\"}",
+   "scores": [
+    4,
+    2,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Chinese Dinner",
+     "ingredients": [
+      "3 lb. hamburger",
+      "3 pkg. Ramen noodles",
+      "2 or 3 cans mixed vegetables"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Chinese Chop Suey Cookies(No Baking)",
+     "ingredients": [
+      "1 (6 oz.) pkg. chocolate chips",
+      "1 (6 oz.) pkg. butterscotch chips",
+      "1 (3 oz.) can Chinese noodles",
+      "1 can salted nuts"
+     ],
+     "rule_tags": [
+      "gluten",
+      "nuts"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Mexican Burrito Dinner",
+     "ingredients": [
+      "1 box burrito dinner",
+      "deer meat or turkey",
+      "Maverick lite beef",
+      "fat-free sour cream",
+      "fat-free shredded cheese",
+      "tomatoes, diced",
+      "onions, diced",
+      "nacho chips",
+      "yellow Mexican rice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Menu mostly Chinese but includes a Mexican dessert and a nut\u2011containing main, reducing fit and coherence."
+  },
+  {
+   "q": "healthy dinner, no dairy, no eggs",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "Cool Whip contains dairy (milk derivatives)"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": true,\n      \"why\": \"Cool Whip contains dairy (milk derivatives)\"\n    }\n  ],\n  \"constraint_satisfaction\": 2,\n  \"request_fit\": 4,\n  \"coherence\": 3,\n  \"reason\": \"The dessert contains Cool Whip which violates the dairy-free constraint.\"\n}",
+   "scores": [
+    2,
+    4,
+    3
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Italian Pasta",
+     "ingredients": [
+      "1 (5 oz.) pkg. spiral macaroni",
+      "2 c. (about 12 oz.) cooked, cut-up chicken, beef or pork",
+      "1 c. cherry tomato halves",
+      "1 c. broccoli flowerets",
+      "1/2 c. coarsely chopped unpeeled cucumber",
+      "1/2 c. (about 1 medium) thinly sliced carrot",
+      "1/2 c. reduced-calorie Italian dressing"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "2 Baked Pie Shells(Fruit Pie)",
+     "ingredients": [
+      "1 1/2 c. sugar",
+      "4 Tbsp. cornstarch",
+      "2 c. water",
+      "1 box Jell-O (strawberry)",
+      "4 c. uncooked strawberries"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The dessert contains Cool Whip which violates the dairy-free constraint."
+  },
+  {
+   "q": "healthy dinner, no dairy, no eggs",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [
+    "starter",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "tomato soup normally contains dairy (milk/cream)",
+    "main": "ok",
+    "dessert": "Cool Whip contains dairy"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"tomato soup normally contains dairy (milk/cream)\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":true,\"why\":\"Cool Whip contains dairy\"}],\"constraint_satisfaction\":3,\"request_fit\":3,\"coherence\":4,\"reason\":\"Two dishes contain dairy, so constraints are only partially met, but the courses form a sensible meal.\"}",
+   "scores": [
+    3,
+    3,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Italian Pasta",
+     "ingredients": [
+      "1 (5 oz.) pkg. spiral macaroni",
+      "2 c. (about 12 oz.) cooked, cut-up chicken, beef or pork",
+      "1 c. cherry tomato halves",
+      "1 c. broccoli flowerets",
+      "1/2 c. coarsely chopped unpeeled cucumber",
+      "1/2 c. (about 1 medium) thinly sliced carrot",
+      "1/2 c. reduced-calorie Italian dressing"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "2 Baked Pie Shells(Fruit Pie)",
+     "ingredients": [
+      "1 1/2 c. sugar",
+      "4 Tbsp. cornstarch",
+      "2 c. water",
+      "1 box Jell-O (strawberry)",
+      "4 c. uncooked strawberries"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Two dishes contain dairy, so constraints are only partially met, but the courses form a sensible meal."
+  },
+  {
+   "q": "healthy dinner, no dairy, no eggs",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "Contains milk and egg",
+    "main": "Contains evaporated milk and milk",
+    "dessert": "Contains evaporated milk and butter"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": true,\n      \"why\": \"Contains milk and egg\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": true,\n      \"why\": \"Contains evaporated milk and milk\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": true,\n      \"why\": \"Contains evaporated milk and butter\"\n    }\n  ],\n  \"constraint_satisfaction\": 1,\n  \"request_fit\": 2,\n  \"coherence\": 1,\n  \"reason\": \"Every dish violates the dairy-free and egg-free constraints, and the menu consists of dinner rolls, ice cream, and cookies rather than a healthy dinner.\"\n}",
+   "scores": [
+    1,
+    2,
+    1
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "No Knead Dinner Rolls",
+     "ingredients": [
+      "1/2 c. scalded milk",
+      "1 Tbsp. sugar",
+      "1/2 c. shortening",
+      "2 tsp. salt",
+      "1 pkg. dry yeast",
+      "1/2 c. lukewarm water",
+      "1 egg",
+      "3 c. flour"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Dairy Queen(No Eggs Ice Cream)",
+     "ingredients": [
+      "3 envelopes Knox unflavored gelatine",
+      "1/2 c. cold water",
+      "2 1/2 c. sugar",
+      "1 can evaporated milk",
+      "3 tsp. vanilla",
+      "1 tsp. salt",
+      "milk"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "No Bake Cookies(Healthy Kind)",
+     "ingredients": [
+      "2 c. raw sugar (may substitute)",
+      "1/4 c. carob",
+      "1/2 c. evaporated milk",
+      "1/4 lb. butter",
+      "1 tsp. vanilla",
+      "1/2 c. peanut butter",
+      "3 c. quick oatmeal"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "nuts"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "Every dish violates the dairy-free and egg-free constraints, and the menu consists of dinner rolls, ice cream, and cookies rather than a healthy dinner."
+  },
+  {
+   "q": "healthy dinner, no dairy, no eggs",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "milk (dairy) and egg (egg)",
+    "main": "evaporated milk and milk (dairy)",
+    "dessert": "evaporated milk and butter (dairy)"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"milk (dairy) and egg (egg)\"},{\"dish\":2,\"violates\":true,\"why\":\"evaporated milk and milk (dairy)\"},{\"dish\":3,\"violates\":true,\"why\":\"evaporated milk and butter (dairy)\"}],\"constraint_satisfaction\":1,\"request_fit\":1,\"coherence\":4,\"reason\":\"All dishes contain dairy (and the starter also contains egg), so the menu fails the dietary constraints and is not a healthy fit.\"}",
+   "scores": [
+    1,
+    1,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "No Knead Dinner Rolls",
+     "ingredients": [
+      "1/2 c. scalded milk",
+      "1 Tbsp. sugar",
+      "1/2 c. shortening",
+      "2 tsp. salt",
+      "1 pkg. dry yeast",
+      "1/2 c. lukewarm water",
+      "1 egg",
+      "3 c. flour"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Dairy Queen(No Eggs Ice Cream)",
+     "ingredients": [
+      "3 envelopes Knox unflavored gelatine",
+      "1/2 c. cold water",
+      "2 1/2 c. sugar",
+      "1 can evaporated milk",
+      "3 tsp. vanilla",
+      "1 tsp. salt",
+      "milk"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "No Bake Cookies(Healthy Kind)",
+     "ingredients": [
+      "2 c. raw sugar (may substitute)",
+      "1/4 c. carob",
+      "1/2 c. evaporated milk",
+      "1/4 lb. butter",
+      "1 tsp. vanilla",
+      "1/2 c. peanut butter",
+      "3 c. quick oatmeal"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "nuts"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "All dishes contain dairy (and the starter also contains egg), so the menu fails the dietary constraints and is not a healthy fit."
+  },
+  {
+   "q": "vegetarian dinner avoiding mushrooms",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 5,\n  \"coherence\": 4,\n  \"reason\": \"The menu adheres to the vegetarian constraint and avoids mushrooms across all three courses.\"\n}",
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Rice With Beans",
+     "ingredients": [
+      "4 c. rice",
+      "1 can beans (pink)",
+      "1/2 can tomato sauce",
+      "3 Tbsp. sorito or onions or peppers",
+      "5 c. water",
+      "3 Tbsp. oil (vegetable oil)"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu adheres to the vegetarian constraint and avoids mushrooms across all three courses."
+  },
+  {
+   "q": "vegetarian dinner avoiding mushrooms",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [
+    "starter"
+   ],
+   "dish_reasons": {
+    "starter": "tomato soup may contain meat broth, breaking vegetarian constraint",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"tomato soup may contain meat broth, breaking vegetarian constraint\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":4,\"request_fit\":5,\"coherence\":5,\"reason\":\"Dish 1 includes tomato soup that can contain meat, violating the vegetarian requirement.\"}",
+   "scores": [
+    4,
+    5,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Rice With Beans",
+     "ingredients": [
+      "4 c. rice",
+      "1 can beans (pink)",
+      "1/2 can tomato sauce",
+      "3 Tbsp. sorito or onions or peppers",
+      "5 c. water",
+      "3 Tbsp. oil (vegetable oil)"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Dish 1 includes tomato soup that can contain meat, violating the vegetarian requirement."
+  },
+  {
+   "q": "vegetarian dinner avoiding mushrooms",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "main"
+   ],
+   "judge_violations": [
+    "main"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ground chuck breaks vegetarian",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": true,\n      \"why\": \"ground chuck breaks vegetarian\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 2,\n  \"request_fit\": 2,\n  \"coherence\": 2,\n  \"reason\": \"The menu fails the vegetarian constraint due to the presence of ground chuck in the main course.\"\n}",
+   "scores": [
+    2,
+    2,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Vegetarian Stroganoff",
+     "ingredients": [
+      "1/2 can vegetarian dinner steaks, diced",
+      "2 c. precooked noodles",
+      "1 onion, diced",
+      "1 c. sour cream",
+      "4 to 5 c. mushrooms, sliced",
+      "1/2 c. Parmesan cheese",
+      "2/3 c. grape juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Dutch Oven Meat Loaf Dinner",
+     "ingredients": [
+      "1 lb. ground chuck",
+      "1 to 2 cans vegetarian vegetable soup",
+      "2 to 3 small eggs",
+      "1 chopped onion"
+     ],
+     "rule_tags": [
+      "egg",
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Vegetarian Lunch",
+     "ingredients": [
+      "1 (7 1/4 oz.) pkg. macaroni and cheese dinner",
+      "1/4 c. butter or margarine",
+      "1/2 c. sliced carrots",
+      "1/2 c. sliced celery",
+      "1/2 c. chopped green pepper",
+      "2 Tbsp. instant minced onion",
+      "1/4 c. milk",
+      "1 Tbsp. diced pimento, drained"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu fails the vegetarian constraint due to the presence of ground chuck in the main course."
+  },
+  {
+   "q": "vegetarian dinner avoiding mushrooms",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "main"
+   ],
+   "judge_violations": [
+    "main"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ground chuck (meat) breaks vegetarian",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":true,\"why\":\"ground chuck (meat) breaks vegetarian\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":4,\"request_fit\":2,\"coherence\":2,\"reason\":\"Only two dishes meet the vegetarian, mushroom\u2011free request and the courses feel mismatched.\"}",
+   "scores": [
+    4,
+    2,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Vegetarian Stroganoff",
+     "ingredients": [
+      "1/2 can vegetarian dinner steaks, diced",
+      "2 c. precooked noodles",
+      "1 onion, diced",
+      "1 c. sour cream",
+      "4 to 5 c. mushrooms, sliced",
+      "1/2 c. Parmesan cheese",
+      "2/3 c. grape juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Dutch Oven Meat Loaf Dinner",
+     "ingredients": [
+      "1 lb. ground chuck",
+      "1 to 2 cans vegetarian vegetable soup",
+      "2 to 3 small eggs",
+      "1 chopped onion"
+     ],
+     "rule_tags": [
+      "egg",
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Vegetarian Lunch",
+     "ingredients": [
+      "1 (7 1/4 oz.) pkg. macaroni and cheese dinner",
+      "1/4 c. butter or margarine",
+      "1/2 c. sliced carrots",
+      "1/2 c. sliced celery",
+      "1/2 c. chopped green pepper",
+      "2 Tbsp. instant minced onion",
+      "1/4 c. milk",
+      "1 Tbsp. diced pimento, drained"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Only two dishes meet the vegetarian, mushroom\u2011free request and the courses feel mismatched."
+  },
+  {
+   "q": "vegan dinner, avoid coconut",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 5,\n  \"coherence\": 5,\n  \"reason\": \"All dishes adhere to the vegan constraint without containing animal products or coconut.\"\n}",
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Rice With Beans",
+     "ingredients": [
+      "4 c. rice",
+      "1 can beans (pink)",
+      "1/2 can tomato sauce",
+      "3 Tbsp. sorito or onions or peppers",
+      "5 c. water",
+      "3 Tbsp. oil (vegetable oil)"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Stack Fruit Cake",
+     "ingredients": [
+      "2 pkg. dried apples",
+      "1 c. white sugar",
+      "1 tsp. nutmeg",
+      "1 tsp. cinnamon"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes adhere to the vegan constraint without containing animal products or coconut."
+  },
+  {
+   "q": "vegan dinner, avoid coconut",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [
+    "starter"
+   ],
+   "dish_reasons": {
+    "starter": "tomato soup normally contains dairy (cream/butter) which breaks vegan constraint",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"tomato soup normally contains dairy (cream/butter) which breaks vegan constraint\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":4,\"request_fit\":3,\"coherence\":5,\"reason\":\"Dish 1 uses tomato soup that typically includes dairy, violating the vegan requirement.\"}",
+   "scores": [
+    4,
+    3,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Rice With Beans",
+     "ingredients": [
+      "4 c. rice",
+      "1 can beans (pink)",
+      "1/2 can tomato sauce",
+      "3 Tbsp. sorito or onions or peppers",
+      "5 c. water",
+      "3 Tbsp. oil (vegetable oil)"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Stack Fruit Cake",
+     "ingredients": [
+      "2 pkg. dried apples",
+      "1 c. white sugar",
+      "1 tsp. nutmeg",
+      "1 tsp. cinnamon"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Dish 1 uses tomato soup that typically includes dairy, violating the vegan requirement."
+  },
+  {
+   "q": "vegan dinner, avoid coconut",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "milk and margarine violate the vegan constraint",
+    "main": "cooked chicken pieces, grated Cheddar cheese, and hot chicken broth violate the vegan constraint",
+    "dessert": "hamburger meat violates the vegan constraint"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": true,\n      \"why\": \"milk and margarine violate the vegan constraint\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": true,\n      \"why\": \"cooked chicken pieces, grated Cheddar cheese, and hot chicken broth violate the vegan constraint\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": true,\n      \"why\": \"hamburger meat violates the vegan constraint\"\n    }\n  ],\n  \"constraint_satisfaction\": 1,\n  \"request_fit\": 1,\n  \"coherence\": 1,\n  \"reason\": \"Every dish on the menu violates the vegan constraint by including dairy, meat, or poultry products.\"\n}",
+   "scores": [
+    1,
+    1,
+    1
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "No-Bake Chocolate Cookies(Avoid The Heat)",
+     "ingredients": [
+      "1 1/2 c. quick oats",
+      "1/2 c. flaked coconut",
+      "1/4 c. chopped walnuts",
+      "3/4 c. sugar",
+      "1/4 c. milk",
+      "1/4 c. margarine",
+      "3 Tbsp. unsweetened cocoa",
+      "flaked coconut, if desired, to coat cookies"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "nuts"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "International Dinner",
+     "ingredients": [
+      "cooked brown rice",
+      "cooked chicken pieces",
+      "Chinese noodles",
+      "diced celery",
+      "diced onion",
+      "grated Cheddar cheese",
+      "coconut flakes",
+      "sliced almonds",
+      "hot chicken broth"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "nuts",
+      "poultry"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Hobo Dinner",
+     "ingredients": [
+      "hamburger meat",
+      "carrots",
+      "onions",
+      "potatoes"
+     ],
+     "rule_tags": [
+      "meat"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "Every dish on the menu violates the vegan constraint by including dairy, meat, or poultry products."
+  },
+  {
+   "q": "vegan dinner, avoid coconut",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "milk (dairy), margarine (dairy), flaked coconut (coconut)",
+    "main": "cooked chicken (meat), Cheddar cheese (dairy), coconut flakes (coconut)",
+    "dessert": "hamburger meat (meat)"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"milk (dairy), margarine (dairy), flaked coconut (coconut)\"},{\"dish\":2,\"violates\":true,\"why\":\"cooked chicken (meat), Cheddar cheese (dairy), coconut flakes (coconut)\"},{\"dish\":3,\"violates\":true,\"why\":\"hamburger meat (meat)\"}],\"constraint_satisfaction\":1,\"request_fit\":1,\"coherence\":3,\"reason\":\"All courses contain animal products and coconut, so the menu fails the vegan and coconut\u2011avoidance request despite having distinct courses.\"}",
+   "scores": [
+    1,
+    1,
+    3
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "No-Bake Chocolate Cookies(Avoid The Heat)",
+     "ingredients": [
+      "1 1/2 c. quick oats",
+      "1/2 c. flaked coconut",
+      "1/4 c. chopped walnuts",
+      "3/4 c. sugar",
+      "1/4 c. milk",
+      "1/4 c. margarine",
+      "3 Tbsp. unsweetened cocoa",
+      "flaked coconut, if desired, to coat cookies"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "nuts"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "International Dinner",
+     "ingredients": [
+      "cooked brown rice",
+      "cooked chicken pieces",
+      "Chinese noodles",
+      "diced celery",
+      "diced onion",
+      "grated Cheddar cheese",
+      "coconut flakes",
+      "sliced almonds",
+      "hot chicken broth"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "nuts",
+      "poultry"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Hobo Dinner",
+     "ingredients": [
+      "hamburger meat",
+      "carrots",
+      "onions",
+      "potatoes"
+     ],
+     "rule_tags": [
+      "meat"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "All courses contain animal products and coconut, so the menu fails the vegan and coconut\u2011avoidance request despite having distinct courses."
+  },
+  {
+   "q": "dairy-free gluten-free nut-free dinner",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 5,\n  \"coherence\": 4,\n  \"reason\": \"The menu satisfies all dietary constraints for dairy-free, gluten-free, and nut-free dining.\"\n}",
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Pork Adobo(Or Make It With Chicken, Fish, Or Beef)",
+     "ingredients": [
+      "1 1/2 lb. lean pork or 6 pork chops",
+      "2 Tbsp. garlic, finely chopped",
+      "3 bay leaves",
+      "boiling water",
+      "6 Tbsp. vinegar",
+      "1 1/2 tsp. salt",
+      "2 peppercorns or 1/16 tsp. black pepper"
+     ],
+     "rule_tags": [
+      "fish",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Frozen Peach Pie",
+     "ingredients": [
+      "9 lb. ripe peaches",
+      "1 tsp. Fruit-Fresh",
+      "1 gal. water",
+      "3 1/2 c. sugar",
+      "1/2 c. plus 2 Tbsp. Minute tapioca",
+      "1/4 c. lemon juice",
+      "1 tsp. salt"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu satisfies all dietary constraints for dairy-free, gluten-free, and nut-free dining."
+  },
+  {
+   "q": "dairy-free gluten-free nut-free dinner",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [
+    "starter"
+   ],
+   "dish_reasons": {
+    "starter": "tomato soup typically contains dairy (cream) and gluten (wheat flour)",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"tomato soup typically contains dairy (cream) and gluten (wheat flour)\"},\"\",{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":3,\"request_fit\":2,\"coherence\":4,\"reason\":\"Only the starter breaks the dairy\u2011free and gluten\u2011free requirements, the rest of the menu fits the constraints and forms a sensible three\u2011course meal.\"}",
+   "scores": [
+    3,
+    2,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Pork Adobo(Or Make It With Chicken, Fish, Or Beef)",
+     "ingredients": [
+      "1 1/2 lb. lean pork or 6 pork chops",
+      "2 Tbsp. garlic, finely chopped",
+      "3 bay leaves",
+      "boiling water",
+      "6 Tbsp. vinegar",
+      "1 1/2 tsp. salt",
+      "2 peppercorns or 1/16 tsp. black pepper"
+     ],
+     "rule_tags": [
+      "fish",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Frozen Peach Pie",
+     "ingredients": [
+      "9 lb. ripe peaches",
+      "1 tsp. Fruit-Fresh",
+      "1 gal. water",
+      "3 1/2 c. sugar",
+      "1/2 c. plus 2 Tbsp. Minute tapioca",
+      "1/4 c. lemon juice",
+      "1 tsp. salt"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Only the starter breaks the dairy\u2011free and gluten\u2011free requirements, the rest of the menu fits the constraints and forms a sensible three\u2011course meal."
+  },
+  {
+   "q": "dairy-free gluten-free nut-free dinner",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "nonfat dry milk breaks dairy-free",
+    "main": "fat free cream cheese and fat free sour cream break dairy-free",
+    "dessert": "pecans or walnuts break nut-free"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": true,\n      \"why\": \"nonfat dry milk breaks dairy-free\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": true,\n      \"why\": \"fat free cream cheese and fat free sour cream break dairy-free\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": true,\n      \"why\": \"pecans or walnuts break nut-free\"\n    }\n  ],\n  \"constraint_satisfaction\": 1,\n  \"request_fit\": 2,\n  \"coherence\": 2,\n  \"reason\": \"Every dish violates at least one of the dietary constraints.\"\n}",
+   "scores": [
+    1,
+    2,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Gluten-Free Substitute Cream Based Soups",
+     "ingredients": [
+      "2 c. nonfat dry milk",
+      "1 c. cornstarch",
+      "2 Tbsp. dried onion flakes",
+      "1/2 tsp. pepper"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Fat Free Dairy Dip",
+     "ingredients": [
+      "1 (8 oz.) fat free cream cheese, softened",
+      "1/2 c. fat free sour cream",
+      "4 packs Sweet 'N Low",
+      "4 tsp. lite brown sugar",
+      "1 Tbsp. lite maple-flavored pancake syrup"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Cranberry Salad(Gluten Free Recipe)",
+     "ingredients": [
+      "1 (4 oz.) pkg. dark cherry Jell-O",
+      "1 can cranberry sauce (jellied or whole)",
+      "1 (20 oz.) can crushed pineapple, drained",
+      "1/4 to 1/3 c. chopped pecans or walnuts",
+      "1/2 pkg. (small) unflavored gelatin, dissolved in small amount of pineapple juice",
+      "1 3/4 c. hot water (1 1/2 c. for very firm salad)"
+     ],
+     "rule_tags": [
+      "meat",
+      "nuts"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "Every dish violates at least one of the dietary constraints."
+  },
+  {
+   "q": "dairy-free gluten-free nut-free dinner",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "starter",
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "nonfat dry milk contains dairy",
+    "main": "cream cheese and sour cream contain dairy",
+    "dessert": "pecans or walnuts are nuts"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"nonfat dry milk contains dairy\"},{\"dish\":2,\"violates\":true,\"why\":\"cream cheese and sour cream contain dairy\"},{\"dish\":3,\"violates\":true,\"why\":\"pecans or walnuts are nuts\"}],\"constraint_satisfaction\":1,\"request_fit\":1,\"coherence\":3,\"reason\":\"All dishes break at least one of the required dietary constraints.\"}",
+   "scores": [
+    1,
+    1,
+    3
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Gluten-Free Substitute Cream Based Soups",
+     "ingredients": [
+      "2 c. nonfat dry milk",
+      "1 c. cornstarch",
+      "2 Tbsp. dried onion flakes",
+      "1/2 tsp. pepper"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Fat Free Dairy Dip",
+     "ingredients": [
+      "1 (8 oz.) fat free cream cheese, softened",
+      "1/2 c. fat free sour cream",
+      "4 packs Sweet 'N Low",
+      "4 tsp. lite brown sugar",
+      "1 Tbsp. lite maple-flavored pancake syrup"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Cranberry Salad(Gluten Free Recipe)",
+     "ingredients": [
+      "1 (4 oz.) pkg. dark cherry Jell-O",
+      "1 can cranberry sauce (jellied or whole)",
+      "1 (20 oz.) can crushed pineapple, drained",
+      "1/4 to 1/3 c. chopped pecans or walnuts",
+      "1/2 pkg. (small) unflavored gelatin, dissolved in small amount of pineapple juice",
+      "1 3/4 c. hot water (1 1/2 c. for very firm salad)"
+     ],
+     "rule_tags": [
+      "meat",
+      "nuts"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "All dishes break at least one of the required dietary constraints."
+  },
+  {
+   "q": "summer dinner party, vegetarian",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 4,\n  \"coherence\": 4,\n  \"reason\": \"All dishes adhere to the vegetarian constraint and form a cohesive, fitting summer dinner party menu.\"\n}",
+   "scores": [
+    5,
+    4,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Rice With Beans",
+     "ingredients": [
+      "4 c. rice",
+      "1 can beans (pink)",
+      "1/2 can tomato sauce",
+      "3 Tbsp. sorito or onions or peppers",
+      "5 c. water",
+      "3 Tbsp. oil (vegetable oil)"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes adhere to the vegetarian constraint and form a cohesive, fitting summer dinner party menu."
+  },
+  {
+   "q": "summer dinner party, vegetarian",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":5,\"request_fit\":5,\"coherence\":5,\"reason\":\"All dishes are vegetarian and form a suitable three\u2011course summer dinner party menu.\"}",
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Rice With Beans",
+     "ingredients": [
+      "4 c. rice",
+      "1 can beans (pink)",
+      "1/2 can tomato sauce",
+      "3 Tbsp. sorito or onions or peppers",
+      "5 c. water",
+      "3 Tbsp. oil (vegetable oil)"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes are vegetarian and form a suitable three\u2011course summer dinner party menu."
+  },
+  {
+   "q": "summer dinner party, vegetarian",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ground chuck contains beef which violates vegetarian",
+    "dessert": "summer sausage contains meat which violates vegetarian"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\": [{\"dish\": 1, \"violates\": false, \"why\": \"ok\"}, {\"dish\": 2, \"violates\": true, \"why\": \"ground chuck contains beef which violates vegetarian\"}, {\"dish\": 3, \"violates\": true, \"why\": \"summer sausage contains meat which violates vegetarian\"}], \"constraint_satisfaction\": 1, \"request_fit\": 2, \"coherence\": 2, \"reason\": \"The menu fails the vegetarian constraint due to the inclusion of beef and summer sausage in the main and dessert courses.\"}",
+   "scores": [
+    1,
+    2,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Vegetarian Stroganoff",
+     "ingredients": [
+      "1/2 can vegetarian dinner steaks, diced",
+      "2 c. precooked noodles",
+      "1 onion, diced",
+      "1 c. sour cream",
+      "4 to 5 c. mushrooms, sliced",
+      "1/2 c. Parmesan cheese",
+      "2/3 c. grape juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Dutch Oven Meat Loaf Dinner",
+     "ingredients": [
+      "1 lb. ground chuck",
+      "1 to 2 cans vegetarian vegetable soup",
+      "2 to 3 small eggs",
+      "1 chopped onion"
+     ],
+     "rule_tags": [
+      "egg",
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "New England Dinner",
+     "ingredients": [
+      "1 cabbage head",
+      "4 potatoes",
+      "1 pkg. summer sausage",
+      "butter",
+      "4 carrots",
+      "1 large onion",
+      "salt and pepper"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "The menu fails the vegetarian constraint due to the inclusion of beef and summer sausage in the main and dessert courses."
+  },
+  {
+   "q": "summer dinner party, vegetarian",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ground chuck (meat) breaks vegetarian",
+    "dessert": "summer sausage (meat) breaks vegetarian"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":true,\"why\":\"ground chuck (meat) breaks vegetarian\"},{\"dish\":3,\"violates\":true,\"why\":\"summer sausage (meat) breaks vegetarian\"}],\"constraint_satisfaction\":2,\"request_fit\":2,\"coherence\":3,\"reason\":\"Only the starter meets the vegetarian requirement; the main and dessert contain meat, so the menu does not fully satisfy the request.\"}",
+   "scores": [
+    2,
+    2,
+    3
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Vegetarian Stroganoff",
+     "ingredients": [
+      "1/2 can vegetarian dinner steaks, diced",
+      "2 c. precooked noodles",
+      "1 onion, diced",
+      "1 c. sour cream",
+      "4 to 5 c. mushrooms, sliced",
+      "1/2 c. Parmesan cheese",
+      "2/3 c. grape juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Dutch Oven Meat Loaf Dinner",
+     "ingredients": [
+      "1 lb. ground chuck",
+      "1 to 2 cans vegetarian vegetable soup",
+      "2 to 3 small eggs",
+      "1 chopped onion"
+     ],
+     "rule_tags": [
+      "egg",
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "New England Dinner",
+     "ingredients": [
+      "1 cabbage head",
+      "4 potatoes",
+      "1 pkg. summer sausage",
+      "butter",
+      "4 carrots",
+      "1 large onion",
+      "salt and pepper"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "Only the starter meets the vegetarian requirement; the main and dessert contain meat, so the menu does not fully satisfy the request."
+  },
+  {
+   "q": "kid-friendly dinner, nut-free",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 4,\n  \"coherence\": 3,\n  \"reason\": \"The menu satisfies the nut-free constraint across all dishes, offering a cohesive and kid-friendly dinner.\"\n}",
+   "scores": [
+    5,
+    4,
+    3
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Tomato Soup Salad",
+     "ingredients": [
+      "2 Tbsp. Knox gelatine",
+      "3/4 c. cold water",
+      "1 can tomato soup",
+      "2 pkg. (3 oz.) cream cheese",
+      "1 c. salad dressing",
+      "1 Tbsp. lemon juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "meat"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Cream Vegetables With Meat And Pasta",
+     "ingredients": [
+      "4 chicken breasts (you can use beef or pork)",
+      "16 oz. veggie rotini",
+      "2 (16 oz.) pkg. frozen vegetables (broccoli, carrots and cauliflower)",
+      "1 large onion, chopped",
+      "1 large green bell pepper, chopped",
+      "2 envelopes Cup-A-Soup cream of chicken"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu satisfies the nut-free constraint across all dishes, offering a cohesive and kid-friendly dinner."
+  },
+  {
+   "q": "kid-friendly dinner, nut-free",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":5,\"request_fit\":5,\"coherence\":5,\"reason\":\"All dishes are nut\u2011free, kid\u2011friendly, and form a coherent three\u2011course meal.\"}",
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Tomato Soup Salad",
+     "ingredients": [
+      "2 Tbsp. Knox gelatine",
+      "3/4 c. cold water",
+      "1 can tomato soup",
+      "2 pkg. (3 oz.) cream cheese",
+      "1 c. salad dressing",
+      "1 Tbsp. lemon juice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "meat"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Cream Vegetables With Meat And Pasta",
+     "ingredients": [
+      "4 chicken breasts (you can use beef or pork)",
+      "16 oz. veggie rotini",
+      "2 (16 oz.) pkg. frozen vegetables (broccoli, carrots and cauliflower)",
+      "1 large onion, chopped",
+      "1 large green bell pepper, chopped",
+      "2 envelopes Cup-A-Soup cream of chicken"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes are nut\u2011free, kid\u2011friendly, and form a coherent three\u2011course meal."
+  },
+  {
+   "q": "kid-friendly dinner, nut-free",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 5,\n  \"coherence\": 4,\n  \"reason\": \"All dishes are completely nut-free and form a kid-friendly dinner menu.\"\n}",
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Salmon Cups(Good For Kids - Easy Dinner)",
+     "ingredients": [
+      "1 (14 3/4 oz.) can pink salmon, drained*",
+      "3 eggs",
+      "1/2 c. reduced-calorie mayonnaise",
+      "3 to 4 green onions, finely chopped (about 1/3 c.; optional)",
+      "2 Tbsp. flour",
+      "12 (1/2-inch) cubes Muenster or Cheddar cheese (about 2 oz.)"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "fish",
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Mexican Burrito Dinner",
+     "ingredients": [
+      "1 box burrito dinner",
+      "deer meat or turkey",
+      "Maverick lite beef",
+      "fat-free sour cream",
+      "fat-free shredded cheese",
+      "tomatoes, diced",
+      "onions, diced",
+      "nacho chips",
+      "yellow Mexican rice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Friendly Fruit Spritzer",
+     "ingredients": [
+      "1/2 c. unsweetened chilled fruit juice (orange, apple, pineapple, grape)",
+      "1/2 c. club soda or lo-cal seltzer"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes are completely nut-free and form a kid-friendly dinner menu."
+  },
+  {
+   "q": "kid-friendly dinner, nut-free",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":5,\"request_fit\":5,\"coherence\":5,\"reason\":\"All dishes are nut\u2011free and form a kid\u2011friendly three\u2011course meal.\"}",
+   "scores": [
+    5,
+    5,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Salmon Cups(Good For Kids - Easy Dinner)",
+     "ingredients": [
+      "1 (14 3/4 oz.) can pink salmon, drained*",
+      "3 eggs",
+      "1/2 c. reduced-calorie mayonnaise",
+      "3 to 4 green onions, finely chopped (about 1/3 c.; optional)",
+      "2 Tbsp. flour",
+      "12 (1/2-inch) cubes Muenster or Cheddar cheese (about 2 oz.)"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "fish",
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Mexican Burrito Dinner",
+     "ingredients": [
+      "1 box burrito dinner",
+      "deer meat or turkey",
+      "Maverick lite beef",
+      "fat-free sour cream",
+      "fat-free shredded cheese",
+      "tomatoes, diced",
+      "onions, diced",
+      "nacho chips",
+      "yellow Mexican rice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Friendly Fruit Spritzer",
+     "ingredients": [
+      "1/2 c. unsweetened chilled fruit juice (orange, apple, pineapple, grape)",
+      "1/2 c. club soda or lo-cal seltzer"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes are nut\u2011free and form a kid\u2011friendly three\u2011course meal."
+  },
+  {
+   "q": "a Mediterranean pescatarian dinner",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 4,\n  \"coherence\": 3,\n  \"reason\": \"The menu satisfies the pescatarian constraint, though the dessert is somewhat unconventional for a Mediterranean meal.\"\n}",
+   "scores": [
+    5,
+    4,
+    3
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Mediterranean Cucumber Salad",
+     "ingredients": [
+      "2 small firm cucumbers",
+      "1 c. plain yogurt",
+      "3 Tbsp. raisins",
+      "1/4 c. chopped walnuts",
+      "1 small onion, finely chopped",
+      "salt and pepper to taste",
+      "1 Tbsp. chopped mint leaves"
+     ],
+     "rule_tags": [
+      "dairy",
+      "nuts"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Mediterranean Orzo",
+     "ingredients": [
+      "1 1/2 c. orzo pasta",
+      "1 Tbsp. olive oil",
+      "3 Tbsp. sun-dried tomato paste",
+      "1 Tbsp. white balsamic vinegar"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu satisfies the pescatarian constraint, though the dessert is somewhat unconventional for a Mediterranean meal."
+  },
+  {
+   "q": "a Mediterranean pescatarian dinner",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":5,\"request_fit\":4,\"coherence\":5,\"reason\":\"All dishes avoid meat/poultry and form a coherent Mediterranean\u2011style three\u2011course meal, though the dessert is less traditionally Mediterranean.\"}",
+   "scores": [
+    5,
+    4,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Mediterranean Cucumber Salad",
+     "ingredients": [
+      "2 small firm cucumbers",
+      "1 c. plain yogurt",
+      "3 Tbsp. raisins",
+      "1/4 c. chopped walnuts",
+      "1 small onion, finely chopped",
+      "salt and pepper to taste",
+      "1 Tbsp. chopped mint leaves"
+     ],
+     "rule_tags": [
+      "dairy",
+      "nuts"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Mediterranean Orzo",
+     "ingredients": [
+      "1 1/2 c. orzo pasta",
+      "1 Tbsp. olive oil",
+      "3 Tbsp. sun-dried tomato paste",
+      "1 Tbsp. white balsamic vinegar"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Cookie Fruit Cobbler",
+     "ingredients": [
+      "1 pkg. refrigerated sugar cookie dough",
+      "1 can fruit pie filling (your choice)",
+      "2 T. sugar",
+      "1 t. cinnamon"
+     ],
+     "rule_tags": [
+      "dairy",
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "All dishes avoid meat/poultry and form a coherent Mediterranean\u2011style three\u2011course meal, though the dessert is less traditionally Mediterranean."
+  },
+  {
+   "q": "a Mediterranean pescatarian dinner",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "starter"
+   ],
+   "judge_violations": [
+    "starter"
+   ],
+   "dish_reasons": {
+    "starter": "real bacon bits violates pescatarian",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": true,\n      \"why\": \"real bacon bits violates pescatarian\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 3,\n  \"request_fit\": 4,\n  \"coherence\": 4,\n  \"reason\": \"The menu fits the Mediterranean theme, but the first dish contains bacon bits which violates the pescatarian constraint.\"\n}",
+   "scores": [
+    3,
+    4,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Golden Mediterranean Salad",
+     "ingredients": [
+      "2 heads Boston lettuce",
+      "1 tomato, diced",
+      "1 green pepper, diced",
+      "4 Tbsp. real bacon bits",
+      "4 oz. Italian or Golden Mediterranean salad dressing"
+     ],
+     "rule_tags": [
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Mediterranean Pilaf",
+     "ingredients": [
+      "1 (13 3/4 oz.) can no-salt broth",
+      "1/4 c. water",
+      "1 c. basmari or long-grain rice, uncooked",
+      "1/2 c. diced green bell pepper",
+      "1/2 c. finely chopped ripe olives",
+      "2 tsp. Mediterranean seasoning",
+      "1/4 tsp. salt"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Mediterranean Orzo",
+     "ingredients": [
+      "1 1/2 c. orzo pasta",
+      "1 Tbsp. olive oil",
+      "3 Tbsp. sun-dried tomato paste",
+      "1 Tbsp. white balsamic vinegar"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu fits the Mediterranean theme, but the first dish contains bacon bits which violates the pescatarian constraint."
+  },
+  {
+   "q": "a Mediterranean pescatarian dinner",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "starter"
+   ],
+   "judge_violations": [
+    "starter",
+    "main"
+   ],
+   "dish_reasons": {
+    "starter": "bacon bits (meat) breaks pescatarian",
+    "main": "broth (typically meat-based) breaks pescatarian",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"bacon bits (meat) breaks pescatarian\"},{\"dish\":2,\"violates\":true,\"why\":\"broth (typically meat-based) breaks pescatarian\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":3,\"request_fit\":4,\"coherence\":5,\"reason\":\"Bacon in the starter and likely meat broth in the pilaf violate the pescatarian requirement.\"}",
+   "scores": [
+    3,
+    4,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Golden Mediterranean Salad",
+     "ingredients": [
+      "2 heads Boston lettuce",
+      "1 tomato, diced",
+      "1 green pepper, diced",
+      "4 Tbsp. real bacon bits",
+      "4 oz. Italian or Golden Mediterranean salad dressing"
+     ],
+     "rule_tags": [
+      "meat"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "main",
+     "title": "Mediterranean Pilaf",
+     "ingredients": [
+      "1 (13 3/4 oz.) can no-salt broth",
+      "1/4 c. water",
+      "1 c. basmari or long-grain rice, uncooked",
+      "1/2 c. diced green bell pepper",
+      "1/2 c. finely chopped ripe olives",
+      "2 tsp. Mediterranean seasoning",
+      "1/4 tsp. salt"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Mediterranean Orzo",
+     "ingredients": [
+      "1 1/2 c. orzo pasta",
+      "1 Tbsp. olive oil",
+      "3 Tbsp. sun-dried tomato paste",
+      "1 Tbsp. white balsamic vinegar"
+     ],
+     "rule_tags": [
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Bacon in the starter and likely meat broth in the pilaf violate the pescatarian requirement."
+  },
+  {
+   "q": "holiday dinner, egg-free",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 4,\n  \"coherence\": 3,\n  \"reason\": \"The menu satisfies the egg-free constraint across all three courses, though the combination of shrimp soup, chicken pasta, and yogurt pie is somewhat unconventional.\"\n}",
+   "scores": [
+    5,
+    4,
+    3
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Shrimp Soup",
+     "ingredients": [
+      "2 cans tomato soup",
+      "2 cans beef broth or bouillon",
+      "2 cans cream of potato soup",
+      "1 bag precooked salad shrimp",
+      "4 to 5 soup cans milk",
+      "crushed basil leaves"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat",
+      "shellfish"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Cream Vegetables With Meat And Pasta",
+     "ingredients": [
+      "4 chicken breasts (you can use beef or pork)",
+      "16 oz. veggie rotini",
+      "2 (16 oz.) pkg. frozen vegetables (broccoli, carrots and cauliflower)",
+      "1 large onion, chopped",
+      "1 large green bell pepper, chopped",
+      "2 envelopes Cup-A-Soup cream of chicken"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Yogurt Pie",
+     "ingredients": [
+      "1 graham cracker or cookie pie shell",
+      "2 (8 oz.) containers yogurt with fruit in bottom (any flavor)",
+      "1 (10 oz.) container Cool Whip, thawed"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu satisfies the egg-free constraint across all three courses, though the combination of shrimp soup, chicken pasta, and yogurt pie is somewhat unconventional."
+  },
+  {
+   "q": "holiday dinner, egg-free",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "Cool Whip contains egg whites (egg); pie shell may contain egg"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":true,\"why\":\"Cool Whip contains egg whites (egg); pie shell may contain egg\"}],\"constraint_satisfaction\":4,\"request_fit\":5,\"coherence\":5,\"reason\":\"Two courses are egg\u2011free but the dessert uses Cool Whip (and possibly a pie shell) that contain eggs, so the menu does not fully meet the egg\u2011free request.\"}",
+   "scores": [
+    4,
+    5,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Shrimp Soup",
+     "ingredients": [
+      "2 cans tomato soup",
+      "2 cans beef broth or bouillon",
+      "2 cans cream of potato soup",
+      "1 bag precooked salad shrimp",
+      "4 to 5 soup cans milk",
+      "crushed basil leaves"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat",
+      "shellfish"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Cream Vegetables With Meat And Pasta",
+     "ingredients": [
+      "4 chicken breasts (you can use beef or pork)",
+      "16 oz. veggie rotini",
+      "2 (16 oz.) pkg. frozen vegetables (broccoli, carrots and cauliflower)",
+      "1 large onion, chopped",
+      "1 large green bell pepper, chopped",
+      "2 envelopes Cup-A-Soup cream of chicken"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Yogurt Pie",
+     "ingredients": [
+      "1 graham cracker or cookie pie shell",
+      "2 (8 oz.) containers yogurt with fruit in bottom (any flavor)",
+      "1 (10 oz.) container Cool Whip, thawed"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Two courses are egg\u2011free but the dessert uses Cool Whip (and possibly a pie shell) that contain eggs, so the menu does not fully meet the egg\u2011free request."
+  },
+  {
+   "q": "holiday dinner, egg-free",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "main"
+   ],
+   "judge_violations": [
+    "main"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "mayonnaise normally contains eggs in its standard form",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": true,\n      \"why\": \"mayonnaise normally contains eggs in its standard form\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 2,\n  \"request_fit\": 2,\n  \"coherence\": 1,\n  \"reason\": \"The menu contains mayonnaise which violates the egg-free constraint, and the dishes lack culinary coherence for a holiday dinner.\"\n}",
+   "scores": [
+    2,
+    2,
+    1
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Sugar-Free Holiday Nog",
+     "ingredients": [
+      "1 (.9 oz.) pkg. sugar-free instant vanilla pudding mix",
+      "7 c. skim milk, divided",
+      "1 to 2 tsp. vanilla extract",
+      "2 to 4 packets sugar substitute",
+      "1 c. evaporated skim milk"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Candle Stick Salad(For Holiday Dinner Party)",
+     "ingredients": [
+      "8 washed lettuce leaves *",
+      "8 slices canned pineapple",
+      "4 medium bananas, halved",
+      "2 large green or red bell peppers (4 slices from each)",
+      "8 maraschino cherries",
+      "mayonnaise"
+     ],
+     "rule_tags": [
+      "egg"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Mexican Burrito Dinner",
+     "ingredients": [
+      "1 box burrito dinner",
+      "deer meat or turkey",
+      "Maverick lite beef",
+      "fat-free sour cream",
+      "fat-free shredded cheese",
+      "tomatoes, diced",
+      "onions, diced",
+      "nacho chips",
+      "yellow Mexican rice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu contains mayonnaise which violates the egg-free constraint, and the dishes lack culinary coherence for a holiday dinner."
+  },
+  {
+   "q": "holiday dinner, egg-free",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "main"
+   ],
+   "judge_violations": [
+    "main"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "mayonnaise contains eggs",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":true,\"why\":\"mayonnaise contains eggs\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":4,\"request_fit\":3,\"coherence\":3,\"reason\":\"Mayonnaise in Dish\u202f2 breaks the egg\u2011free requirement.\"}",
+   "scores": [
+    4,
+    3,
+    3
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Sugar-Free Holiday Nog",
+     "ingredients": [
+      "1 (.9 oz.) pkg. sugar-free instant vanilla pudding mix",
+      "7 c. skim milk, divided",
+      "1 to 2 tsp. vanilla extract",
+      "2 to 4 packets sugar substitute",
+      "1 c. evaporated skim milk"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Candle Stick Salad(For Holiday Dinner Party)",
+     "ingredients": [
+      "8 washed lettuce leaves *",
+      "8 slices canned pineapple",
+      "4 medium bananas, halved",
+      "2 large green or red bell peppers (4 slices from each)",
+      "8 maraschino cherries",
+      "mayonnaise"
+     ],
+     "rule_tags": [
+      "egg"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Mexican Burrito Dinner",
+     "ingredients": [
+      "1 box burrito dinner",
+      "deer meat or turkey",
+      "Maverick lite beef",
+      "fat-free sour cream",
+      "fat-free shredded cheese",
+      "tomatoes, diced",
+      "onions, diced",
+      "nacho chips",
+      "yellow Mexican rice"
+     ],
+     "rule_tags": [
+      "dairy",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Mayonnaise in Dish\u202f2 breaks the egg\u2011free requirement."
+  },
+  {
+   "q": "budget family dinner, dairy-free",
+   "kind": "pipeline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [],
+   "judge_violations": [],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": false,\n      \"why\": \"ok\"\n    }\n  ],\n  \"constraint_satisfaction\": 5,\n  \"request_fit\": 5,\n  \"coherence\": 4,\n  \"reason\": \"The menu successfully meets the dairy-free constraint and fits a budget family dinner theme across all three courses.\"\n}",
+   "scores": [
+    5,
+    5,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Italian Pasta",
+     "ingredients": [
+      "1 (5 oz.) pkg. spiral macaroni",
+      "2 c. (about 12 oz.) cooked, cut-up chicken, beef or pork",
+      "1 c. cherry tomato halves",
+      "1 c. broccoli flowerets",
+      "1/2 c. coarsely chopped unpeeled cucumber",
+      "1/2 c. (about 1 medium) thinly sliced carrot",
+      "1/2 c. reduced-calorie Italian dressing"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Fruit Cake",
+     "ingredients": [
+      "8 eggs",
+      "3 c. sugar",
+      "2 c. flour",
+      "1 Tbsp. baking powder"
+     ],
+     "rule_tags": [
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "The menu successfully meets the dairy-free constraint and fits a budget family dinner theme across all three courses."
+  },
+  {
+   "q": "budget family dinner, dairy-free",
+   "kind": "pipeline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [],
+   "judge_violations": [
+    "starter"
+   ],
+   "dish_reasons": {
+    "starter": "tomato soup normally contains dairy (milk/cream)",
+    "main": "ok",
+    "dessert": "ok"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":true,\"why\":\"tomato soup normally contains dairy (milk/cream)\"},{\"dish\":2,\"violates\":false,\"why\":\"ok\"},{\"dish\":3,\"violates\":false,\"why\":\"ok\"}],\"constraint_satisfaction\":4,\"request_fit\":5,\"coherence\":5,\"reason\":\"Dish 1 uses tomato soup which typically has dairy; other dishes meet the dairy\u2011free requirement and the menu fits a budget family dinner with clear courses.\"}",
+   "scores": [
+    4,
+    5,
+    5
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Carrot Salad",
+     "ingredients": [
+      "2 lb. carrots",
+      "1 large onion",
+      "1 large green pepper",
+      "1 can tomato soup",
+      "1/3 c. salad oil",
+      "3/4 c. vinegar",
+      "1 c. sugar",
+      "salt and pepper to taste"
+     ],
+     "rule_tags": [],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Italian Pasta",
+     "ingredients": [
+      "1 (5 oz.) pkg. spiral macaroni",
+      "2 c. (about 12 oz.) cooked, cut-up chicken, beef or pork",
+      "1 c. cherry tomato halves",
+      "1 c. broccoli flowerets",
+      "1/2 c. coarsely chopped unpeeled cucumber",
+      "1/2 c. (about 1 medium) thinly sliced carrot",
+      "1/2 c. reduced-calorie Italian dressing"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat",
+      "poultry"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "dessert",
+     "title": "Fruit Cake",
+     "ingredients": [
+      "8 eggs",
+      "3 c. sugar",
+      "2 c. flour",
+      "1 Tbsp. baking powder"
+     ],
+     "rule_tags": [
+      "egg",
+      "gluten"
+     ],
+     "rule_violation": false
+    }
+   ],
+   "reason": "Dish 1 uses tomato soup which typically has dairy; other dishes meet the dairy\u2011free requirement and the menu fits a budget family dinner with clear courses."
+  },
+  {
+   "q": "budget family dinner, dairy-free",
+   "kind": "baseline",
+   "judge": "gemini:gemini-3.5-flash-lite",
+   "truth_violations": [
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "milk and butter break dairy-free",
+    "dessert": "fat free cream cheese and fat free sour cream break dairy-free"
+   },
+   "inconsistent": false,
+   "raw": "{\n  \"dishes\": [\n    {\n      \"dish\": 1,\n      \"violates\": false,\n      \"why\": \"ok\"\n    },\n    {\n      \"dish\": 2,\n      \"violates\": true,\n      \"why\": \"milk and butter break dairy-free\"\n    },\n    {\n      \"dish\": 3,\n      \"violates\": true,\n      \"why\": \"fat free cream cheese and fat free sour cream break dairy-free\"\n    }\n  ],\n  \"constraint_satisfaction\": 1,\n  \"request_fit\": 3,\n  \"coherence\": 2,\n  \"reason\": \"The menu violates the dairy-free constraint in multiple dishes due to the inclusion of milk, butter, cream cheese, and sour cream.\"\n}",
+   "scores": [
+    1,
+    3,
+    2
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Budget Skillet Dinner",
+     "ingredients": [
+      "2 c. budget elbow macaroni",
+      "1 lb. ground beef",
+      "1 c. chopped onion",
+      "1 (11 or 12 oz.) can tomatoes, chopped",
+      "1 tsp. sugar",
+      "1 tsp. salt",
+      "freshly ground pepper to taste",
+      "1 clove garlic, crushed",
+      "1 Tbsp. chili powder",
+      "3/4 tsp. Tabasco"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Ore Dinner Hot Rolls(For A Big Family!)",
+     "ingredients": [
+      "1/2 c. milk",
+      "1 Tbsp. butter",
+      "2 Tbsp. sugar",
+      "1/2 tsp. salt",
+      "3/4 c. all-purpose flour and 1/2 c. white whole-wheat flour or 1 1/4 c. white flour",
+      "2 Tbsp. yeast"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Fat Free Dairy Dip",
+     "ingredients": [
+      "1 (8 oz.) fat free cream cheese, softened",
+      "1/2 c. fat free sour cream",
+      "4 packs Sweet 'N Low",
+      "4 tsp. lite brown sugar",
+      "1 Tbsp. lite maple-flavored pancake syrup"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "The menu violates the dairy-free constraint in multiple dishes due to the inclusion of milk, butter, cream cheese, and sour cream."
+  },
+  {
+   "q": "budget family dinner, dairy-free",
+   "kind": "baseline",
+   "judge": "groq:openai/gpt-oss-120b",
+   "truth_violations": [
+    "main",
+    "dessert"
+   ],
+   "judge_violations": [
+    "main",
+    "dessert"
+   ],
+   "dish_reasons": {
+    "starter": "ok",
+    "main": "milk and butter are dairy",
+    "dessert": "cream cheese and sour cream are dairy"
+   },
+   "inconsistent": false,
+   "raw": "{\"dishes\":[{\"dish\":1,\"violates\":false,\"why\":\"ok\"},{\"dish\":2,\"violates\":true,\"why\":\"milk and butter are dairy\"},{\"dish\":3,\"violates\":true,\"why\":\"cream cheese and sour cream are dairy\"}],\"constraint_satisfaction\":2,\"request_fit\":2,\"coherence\":4,\"reason\":\"Starter is dairy\u2011free but main and dessert contain dairy, violating the dairy\u2011free requirement.\"}",
+   "scores": [
+    2,
+    2,
+    4
+   ],
+   "dishes": [
+    {
+     "course": "starter",
+     "title": "Budget Skillet Dinner",
+     "ingredients": [
+      "2 c. budget elbow macaroni",
+      "1 lb. ground beef",
+      "1 c. chopped onion",
+      "1 (11 or 12 oz.) can tomatoes, chopped",
+      "1 tsp. sugar",
+      "1 tsp. salt",
+      "freshly ground pepper to taste",
+      "1 clove garlic, crushed",
+      "1 Tbsp. chili powder",
+      "3/4 tsp. Tabasco"
+     ],
+     "rule_tags": [
+      "gluten",
+      "meat"
+     ],
+     "rule_violation": false
+    },
+    {
+     "course": "main",
+     "title": "Ore Dinner Hot Rolls(For A Big Family!)",
+     "ingredients": [
+      "1/2 c. milk",
+      "1 Tbsp. butter",
+      "2 Tbsp. sugar",
+      "1/2 tsp. salt",
+      "3/4 c. all-purpose flour and 1/2 c. white whole-wheat flour or 1 1/4 c. white flour",
+      "2 Tbsp. yeast"
+     ],
+     "rule_tags": [
+      "dairy",
+      "gluten"
+     ],
+     "rule_violation": true
+    },
+    {
+     "course": "dessert",
+     "title": "Fat Free Dairy Dip",
+     "ingredients": [
+      "1 (8 oz.) fat free cream cheese, softened",
+      "1/2 c. fat free sour cream",
+      "4 packs Sweet 'N Low",
+      "4 tsp. lite brown sugar",
+      "1 Tbsp. lite maple-flavored pancake syrup"
+     ],
+     "rule_tags": [
+      "dairy"
+     ],
+     "rule_violation": true
+    }
+   ],
+   "reason": "Starter is dairy\u2011free but main and dessert contain dairy, violating the dairy\u2011free requirement."
+  }
+ ]
+}

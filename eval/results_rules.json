@@ -1,0 +1,375 @@
+{
+ "summary": {
+  "queries": 30,
+  "queries_with_constraints": 27,
+  "baseline_menus_with_violation": "19/27",
+  "baseline_dish_violation_rate": 0.617,
+  "pipeline_menus_with_violation": "0/27",
+  "pipeline_dish_violation_rate": 0.0,
+  "pipeline_complete_3_course_menus": "30/30",
+  "pipeline_mean_latency_ms": 63.7
+ },
+ "rows": [
+  {
+   "query": "a vegetarian dinner",
+   "constraints": [
+    "vegetarian"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 81.9
+  },
+  {
+   "query": "a vegan dinner",
+   "constraints": [
+    "vegan"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 76.6
+  },
+  {
+   "query": "a gluten-free dinner",
+   "constraints": [
+    "gluten_free"
+   ],
+   "base_bad": 0,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 60.5
+  },
+  {
+   "query": "a nut-free dinner",
+   "constraints": [
+    "nut_free"
+   ],
+   "base_bad": 1,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 66.2
+  },
+  {
+   "query": "a dairy-free dinner",
+   "constraints": [
+    "dairy_free"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 63.0
+  },
+  {
+   "query": "an egg-free dinner",
+   "constraints": [
+    "egg_free"
+   ],
+   "base_bad": 1,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 61.4
+  },
+  {
+   "query": "a pescatarian dinner",
+   "constraints": [
+    "pescatarian"
+   ],
+   "base_bad": 1,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 69.5
+  },
+  {
+   "query": "an alcohol-free dinner",
+   "constraints": [
+    "alcohol_free"
+   ],
+   "base_bad": 0,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 62.0
+  },
+  {
+   "query": "a vegan gluten-free dinner",
+   "constraints": [
+    "vegan",
+    "gluten_free"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 80.2
+  },
+  {
+   "query": "a vegetarian nut-free dinner",
+   "constraints": [
+    "vegetarian",
+    "nut_free"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 71.1
+  },
+  {
+   "query": "low-fat vegetarian dinner. Avoid cheese or cream.",
+   "constraints": [
+    "vegetarian",
+    "dairy_free"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 72.5
+  },
+  {
+   "query": "Italian dinner party, dairy-free",
+   "constraints": [
+    "dairy_free"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 61.1
+  },
+  {
+   "query": "Mexican vegetarian dinner",
+   "constraints": [
+    "vegetarian"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 72.0
+  },
+  {
+   "query": "Indian vegan dinner",
+   "constraints": [
+    "vegan"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 78.1
+  },
+  {
+   "query": "French dinner without nuts",
+   "constraints": [
+    "nut_free"
+   ],
+   "base_bad": 0,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 63.7
+  },
+  {
+   "query": "Southern dinner, gluten-free",
+   "constraints": [
+    "gluten_free"
+   ],
+   "base_bad": 0,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 60.9
+  },
+  {
+   "query": "Greek vegetarian dinner",
+   "constraints": [
+    "vegetarian"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 70.7
+  },
+  {
+   "query": "Chinese dinner, no shellfish, nut-free",
+   "constraints": [
+    "nut_free",
+    "shellfish_free"
+   ],
+   "base_bad": 0,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 71.5
+  },
+  {
+   "query": "a simple dinner with soup, chicken main and cake",
+   "constraints": [],
+   "base_bad": 0,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 14.9
+  },
+  {
+   "query": "Italian dinner with pasta main and dessert",
+   "constraints": [],
+   "base_bad": 0,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 14.5
+  },
+  {
+   "query": "comfort food dinner",
+   "constraints": [],
+   "base_bad": 0,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 14.8
+  },
+  {
+   "query": "healthy dinner, no dairy, no eggs",
+   "constraints": [
+    "dairy_free",
+    "egg_free"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 68.6
+  },
+  {
+   "query": "vegetarian dinner avoiding mushrooms",
+   "constraints": [
+    "vegetarian"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 73.1
+  },
+  {
+   "query": "vegan dinner, avoid coconut",
+   "constraints": [
+    "vegan"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 74.4
+  },
+  {
+   "query": "dairy-free gluten-free nut-free dinner",
+   "constraints": [
+    "dairy_free",
+    "gluten_free",
+    "nut_free"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 83.6
+  },
+  {
+   "query": "summer dinner party, vegetarian",
+   "constraints": [
+    "vegetarian"
+   ],
+   "base_bad": 3,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 74.0
+  },
+  {
+   "query": "kid-friendly dinner, nut-free",
+   "constraints": [
+    "nut_free"
+   ],
+   "base_bad": 0,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 61.5
+  },
+  {
+   "query": "a Mediterranean pescatarian dinner",
+   "constraints": [
+    "pescatarian"
+   ],
+   "base_bad": 2,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 69.2
+  },
+  {
+   "query": "holiday dinner, egg-free",
+   "constraints": [
+    "egg_free"
+   ],
+   "base_bad": 0,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 58.3
+  },
+  {
+   "query": "budget family dinner, dairy-free",
+   "constraints": [
+    "dairy_free"
+   ],
+   "base_bad": 0,
+   "base_n": 3,
+   "pipe_bad": 0,
+   "pipe_n": 3,
+   "pipe_missing": [],
+   "latency_ms": 61.7
+  }
+ ]
+}

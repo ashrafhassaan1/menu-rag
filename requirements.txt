@@ -1,0 +1,13 @@
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+fastapi
+uvicorn
+httpx
+# dense retrieval (optional, needs HF access to download the model)
+sentence-transformers
+faiss-cpu
+# dev
+pytest

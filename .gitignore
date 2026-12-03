@@ -1,0 +1,14 @@
+data/raw/
+data/*.parquet
+data/dense/
+.env
+.env.*
+.venv/
+venv/
+*.pyc
+__pycache__/
+.pytest_cache/
+.vscode/
+.ipynb_checkpoints/
+eval/your_labels_backup.csv
+eval/judge_*.json
