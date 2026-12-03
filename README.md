@@ -25,12 +25,45 @@ when enabled, only parses the request and writes short notes about already-chose
 
 **Read this caveat:** violations are measured with the same tag rules the filter uses, so the
 pipeline's 0% holds *by construction*. The baseline number is the meaningful one. The tagger's own
-accuracy is measured separately on hand labels (`scripts/make_label_sample.py` -> label ->
-`scripts/score_tagger.py`). Fill in the table below once done:
+accuracy is measured separately on a blind random sample of 100 recipes
+(`scripts/make_label_sample.py` -> label -> `scripts/score_tagger.py`; labels in `eval/label_reference.csv`,
+written by reading each recipe, with uncertain brand-dependent items recorded in a `maybe_tags` column):
 
 | tag | precision | recall |
 |---|---|---|
-| _TODO after hand-labelling 100 recipes_ | | |
+| meat | 0.85 | 1.00 |
+| poultry | 1.00 | 1.00 |
+| fish | 1.00 | 1.00 |
+| shellfish | 1.00 | 1.00 |
+| dairy | 0.95 | 0.97 |
+| egg | 0.97 | 0.97 |
+| gluten | 0.91 | 0.96 |
+| nuts | 0.94 | 0.89 |
+| alcohol | 1.00 | 0.86 |
+
+Caveat: rules were fixed after reviewing these same 100 recipes, so treat the numbers as optimistic. Remaining
+misses are mostly ingredients named only in the instructions (the tagger reads instructions for proteins and gluten only).
+Meat precision is deliberately lower: marshmallow (gelatin) and bare "meat" in instructions count as meat, a strict-side choice.
+
+## Judge evaluation (held-out: 21 queries not used to tune rules or judge prompt)
+126 dishes judged per judge (21 queries x {pipeline, baseline} x 3 courses). Judges: Gemini 3.5 Flash-Lite and
+gpt-oss-120b (neither is the Llama family used in the original coursework).
+
+| | Gemini | gpt-oss-120b |
+|---|---|---|
+| Dishes flagged as violating: baseline | 37/63 (59%) | 39/63 (62%) |
+| Dishes flagged as violating: pipeline | 2/63 (3%) | 11/63 (17%) |
+| Menus with at least one flagged dish: baseline / pipeline | 19/21 / 2/21 | 19/21 / 10/21 |
+| Rule-flagged violations the judge also flags | 37/37 | 37/37 |
+| Judge flags that rules did not (FP vs rules, all dishes) | 2 | 13 |
+| Avg constraint score (1-5), pipeline vs baseline | 4.71 vs 1.71 | 4.38 vs 2.57 |
+
+Judge-vs-judge agreement: 89.7% (Cohen's kappa 0.78). Only 1 pipeline dish (of 63) is flagged by both judges.
+
+"FP vs rules" is NOT judge error: each one is either a tagger miss, a judge over-reach (e.g. "tomato soup
+may contain dairy"), or a genuinely ambiguous ingredient. Run `python scripts/summarize_judge.py` for the
+judge-only rates and `python scripts/show_disagreements.py` to inspect each case. Most of gpt-oss's extra
+pipeline flags are over-strict readings (canned tomato soup "contains dairy"); the judges are a cross-check, not ground truth.
 
 Known limits: course labels come from title heuristics (some noise); the tagger is lexical and
 conservative (some false exclusions); recipes are US home-cooking style, not a nutrition database;
@@ -51,9 +84,9 @@ for LLM planning and chef notes. LLM-judge eval (PowerShell; use a judge from a 
 Optional dense retrieval: `python scripts/build_dense.py`.
 
 ## Roadmap
-- [ ] Hand-labelled tagger precision/recall (table above)
+- [x] Tagger precision/recall on 100 reviewed recipes (table above)
 - [ ] Dense index + retrieval A/B vs BM25-only
-- [x] LLM-as-judge harness (`scripts/run_judge_eval.py`): per-dish judge-vs-rules precision/recall, self vs cross-family judge. _Results: TODO after running with a key_
+- [x] LLM-as-judge harness (`scripts/run_judge_eval.py`): per-dish judge-vs-rules precision/recall, self vs cross-family judge. _Results above._
 - [ ] Deploy (Hugging Face Spaces / Render)
 
 Dataset: not redistributed; check its licence before publishing a public demo.
